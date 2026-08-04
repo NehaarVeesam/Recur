@@ -1,0 +1,39 @@
+Title: Maximum Subarray
+Date: 2026-07-22
+Difficulty: Medium
+Tags: Array, DP
+Platform: Leetcode-53
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an integer array nums, find the subarray with the largest sum, and return its sum.
+
+Approach: Kadane's Algo
+Time Complexity: O(n)
+Space Complexity: O(1)
+1. Initialize sum as 0 
+2. Iteratively start adding the sum 
+Whenever sum is less than 0 , if we add further then no point in having the max sum 
+3. If sum < 0 -> Reset sum as 0 
+4. For each iteration save the maximum value
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Kadane's Algorithm
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        n = len(nums)
+        s = 0
+        ans = -100000
+        for i in range(n):
+            s += nums[i]
+            ans = max(ans,s)
+            if s < 0:
+                s = 0
+        return an

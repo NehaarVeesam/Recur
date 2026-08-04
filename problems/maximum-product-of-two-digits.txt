@@ -1,0 +1,33 @@
+Title: Maximum Product of Two Digits
+Date: 2026-07-25
+Difficulty: Easy
+Tags: Math, Sorting
+Platform: Leetcode-3536
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a positive integer n.
+Return the maximum product of any two digits in n.
+Note: You may use the same digit twice if it appears more than once in n.
+
+Approach: Sort
+Time Complexity: O(logn)
+Space Complexity: O(1)
+1. Sort the array
+2. Return the last 2 numbers
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def maxProduct(self, n: int) -> int:
+        temp = []
+        for i in str(n):
+            temp.append(int(i))
+        temp.sort()
+        return temp[-1]*temp[-2]

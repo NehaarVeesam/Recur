@@ -1,0 +1,29 @@
+Title: Maximum Product of Two Elements in an Array
+Date: 2026-07-27
+Difficulty: Easy
+Tags: Sorting
+Platform: Leetcode-1464
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given the array of integers nums, you will choose two different indices i and j of that array. Return the maximum value of (nums[i]-1)*(nums[j]-1).
+
+Approach: Brute Force
+Time Complexity: O(logn)
+Space Complexity: O(1)
+1. Sort
+2. Return last 2
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        nums.sort()
+        return (nums[-1]-1)*(nums[-2]-1)
+        

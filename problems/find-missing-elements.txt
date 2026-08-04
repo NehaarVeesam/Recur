@@ -1,0 +1,64 @@
+Title: Find Missing Elements
+Date: 2026-08-04
+Difficulty: Easy
+Tags: Array, HashMap
+Platform: Leetcode-3731
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an integer array nums consisting of unique integers.
+
+Originally, nums contained every integer within a certain range. However, some integers might have gone missing from the array.
+
+The smallest and largest integers of the original range are still present in nums.
+
+Return a sorted list of all the missing integers in this range. If no integers are missing, return an empty list.
+
+Approach: Sorting and building
+Time Complexity: O(nlogn+m)
+Space Complexity: O(m)
+1. Sort the array, iterate over elements
+2. When nums[i] - nums[i-1] not equal to 1 , then extract the missing numbers 
+3. Return the answer array
+
+Approach: Hashmap
+Time Complexity: O(n+m)
+Space Complexity: O(n)
+1. Find minimum and maximum element and store all numbers in HashMap
+2. Iterate from min to max and append the numbers that aren't present in HashMap
+
+Learning:
+1. HashMap - search TC - O(1)
+
+Mistakes:
+
+
+Code:
+# HashMap
+class Solution:
+    def findMissingElements(self, nums: List[int]) -> List[int]:
+        h = {}
+        for i in nums:
+            h.get(i,1)
+        ans = []
+        mini = min(nums)
+        maxi = max(nums)
+        for i in range(mini,maxi+1):
+            if i not in nums:
+                ans.append(i)
+        return ans
+
+# Sorting
+class Solution:
+    def findMissingElements(self, nums: List[int]) -> List[int]:
+        nums.sort()
+        ans = []
+        def func(start,end):
+            for i in range(start+1,end):
+                ans.append(i)
+        for i in range(1,len(nums)):
+            if nums[i] - nums[i-1] != 1:
+                func(nums[i-1],nums[i])
+        return ans
+

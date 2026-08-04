@@ -1,0 +1,70 @@
+Title: Maximum Sum Circular Subarray
+Date: 2026-07-22
+Difficulty: Medium
+Tags: Array, DP
+Platform: Leetcode-918
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a circular integer array nums of length n, return the maximum possible sum of a non-empty subarray of nums.
+
+A circular array means the end of the array connects to the beginning of the array. Formally, the next element of nums[i] is nums[(i + 1) % n] and the previous element of nums[i] is nums[(i - 1 + n) % n].
+
+A subarray may only include each element of the fixed buffer nums at most once. Formally, for a subarray nums[i], nums[i + 1], ..., nums[j], there does not exist i <= k1, k2 <= j with k1 % n == k2 % n.
+
+Approach: Kadane's Algorithm
+Time Complexity: O(n)
+Space Complexity: O(1)
+1. If wrapping is not needed, the problem reduces to the classic Maximum Subarray Sum, which can be solved using Kadane's algorithm.
+2. A brute-force approach would consider every starting position and compute the best circular subarray from there. Since this scans the array for every start, it takes O(n²) and results in a TLE for the given constraints.
+3. To achieve O(n), observe that there are only two possible forms of the answer:
+- Case 1 (No wrap): The maximum subarray lies entirely within the array. This is the standard Kadane's algorithm.
+- Case 2 (Wrap): The maximum subarray wraps around the end of the array. Instead of finding the wrapped subarray directly, find the minimum subarray in the middle. Removing this minimum subarray leaves the maximum possible prefix + suffix combination.
+4. Therefore, compute:
+- The maximum subarray sum using Kadane's algorithm.
+- The minimum subarray sum using the mirrored version of Kadane's algorithm.
+- The total sum of the array.
+The wrapped subarray sum is: total_sum - minimum_subarray_sum
+
+5. Handle the special case where the minimum subarray is the entire array (all elements are negative). In that case, total_sum - minimum_subarray_sum would represent an empty subarray, which is not allowed. So only the normal maximum subarray sum should be considered.
+6. Return the maximum of:
+Normal maximum subarray sum.
+Wrapped maximum subarray sum (when valid).
+
+Learning:
+1. Don't simulate when the constraints don't allow it
+2. Reframe the problem instead of forcing the simulation
+3. Think in terms of what to keep vs. what to remove
+4. Sometimes solving the complementary problem is easier.
+
+When a brute-force solution tries every starting point, ask whether there is a property that lets me process each index exactly once instead.
+
+Mistakes:
+
+
+Code:
+# Kadane's Approach
+class Solution:
+    def maxSubarraySumCircular(self, nums: List[int]) -> int:
+        s = 0
+        total_sum = sum(nums)
+        min_sum = float('inf')
+        max_sum = float('-inf')
+        for i in range(len(nums)):
+            s += nums[i]
+            min_sum = min(min_sum,s)
+            if s > 0:
+                s = 0
+        s = 0
+        for i in range(len(nums)):
+            s += nums[i]
+            max_sum = max(max_sum,s)
+            if s < 0:
+                s = 0
+        c_sum = float('-inf')
+        if total_sum == min_sum:
+            c_sum = min_sum
+        else:
+            c_sum = total_sum - min_sum
+        return max(c_sum, max_sum)
