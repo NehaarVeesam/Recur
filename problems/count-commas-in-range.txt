@@ -1,0 +1,35 @@
+Title: Count Commas in Range
+Date: 2026-09-10
+Difficulty: Easy
+Tags: Math
+Platform: Leetcode-3870
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an integer n.
+
+Return the total number of commas used when writing all integers from [1, n] (inclusive) in standard number formatting.
+
+In standard formatting:
+
+A comma is inserted after every three digits from the right.
+Numbers with fewer than 4 digits contain no commas.
+
+Approach: Maths Observation
+Time Complexity: O(1)
+Space Complexity: O(1)
+Understanding the constraint - the max number is 100,000
+So simply n - 1000 + 1 gives total number of numbers having 1 comma
+
+Learning:
+Understand the constraints and design the approach
+
+Mistakes:
+Dont overkill with complex approach or time taking 
+
+Code:
+# Maths Approach
+class Solution:
+    def countCommas(self, n: int) -> int:
+        return max(0,n-1000+1)
