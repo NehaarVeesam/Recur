@@ -13,16 +13,21 @@ A local-first journal for tracking Data Structures and Algorithms practice — a
 
 ## Getting Started
 
-**Requirements:** Node.js 18+. Python 3 is optional (only needed for the code formatter).
+**Requirements:** Node.js 20.19+ on the 20.x line, or 22.12+. Python 3 and Black are optional for code formatting.
 
 ```bash
 git clone <your-repo-url>
 cd recur
 npm install
-npm run dev
 ```
 
-The app runs at [http://localhost:3000](http://localhost:3000).
+Copy `.env.example` to `.env` in the project root, then fill in `R_Username` and
+`R_Password` with the credentials you want to use. In PowerShell, run
+`Copy-Item .env.example .env` if you don't already have a `.env` file. You can also
+set the two variables in the server environment. Restart the server after changing
+either value.
+
+Run `npm run dev` and sign in at [http://localhost:3000](http://localhost:3000).
 
 ### Production build
 
@@ -32,6 +37,9 @@ npm start
 ```
 
 Use the `PORT` environment variable to change the listen port (default `3000`).
+The build writes the frontend to `dist/` and the Node server to `build/`.
+For Vercel, set `R_Username` and `R_Password` in the project's environment
+variables and redeploy.
 
 ## Data Storage
 
@@ -49,7 +57,7 @@ External edits to `.txt` files are supported — refresh the browser to load cha
 | `npm run build` | Build for production |
 | `npm start` | Run production server |
 | `npm run lint` | Type-check the project |
-| `npm run verify` | Run parser and API smoke tests |
+| `npm run verify` | Run parser and authenticated API smoke tests against the running server |
 
 ## License
 

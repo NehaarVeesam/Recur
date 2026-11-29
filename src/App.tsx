@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { DataProvider, useData } from './context/DataContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Sidebar } from './components/Sidebar';
 import { TopNav } from './components/TopNav';
 import { ProblemList } from './components/ProblemList';
-import { ProblemDetailView } from './components/ProblemDetailView';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { TagsExplorer } from './components/TagsExplorer';
 import { LoginPage } from './components/LoginPage';
@@ -13,6 +12,10 @@ import { useGlobalKeyboardShortcuts } from './hooks/useGlobalKeyboardShortcuts';
 import { useIsMobile } from './hooks/useIsMobile';
 import { cn } from './utils/cn';
 import { RepeatIcon } from 'lucide-react';
+
+const ProblemDetailView = lazy(() =>
+  import('./components/ProblemDetailView').then(({ ProblemDetailView }) => ({ default: ProblemDetailView }))
+);
 
 const GlobalShortcuts = () => {
   useGlobalKeyboardShortcuts();
@@ -23,7 +26,11 @@ const ContentWrapper = () => {
   const { currentView, selectedTag, selectedProblemInfo } = useData();
 
   if (selectedProblemInfo) {
-    return <ProblemDetailView />;
+    return (
+      <Suspense fallback={<p className="p-6 text-sm text-slate-500" role="status">Loading problem…</p>}>
+        <ProblemDetailView />
+      </Suspense>
+    );
   }
 
   return (

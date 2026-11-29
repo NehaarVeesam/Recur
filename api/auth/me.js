@@ -1,29 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
-
-function getCredentials() {
-  return {
-    username: (process.env.R_Username || '').trim(),
-    password: process.env.R_Password ?? '',
-  };
-}
-
-function buildToken(username, password) {
-  return createHmac('sha256', password || 'recur')
-    .update(`recur:${username}`)
-    .digest('hex');
-}
-
-function isValidToken(token) {
-  const { username, password } = getCredentials();
-  if (!username || !password || !token) return false;
-  const expected = buildToken(username, password);
-  if (token.length !== expected.length) return false;
-  try {
-    return timingSafeEqual(Buffer.from(token), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
+import { getCredentials, isAuthenticated } from '../../lib/auth.js';
 
 export default function handler(req, res) {
   try {
@@ -32,13 +7,7 @@ export default function handler(req, res) {
       return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const header = req.headers.authorization;
-    const token =
-      typeof header === 'string' && header.startsWith('Bearer ')
-        ? header.slice(7).trim()
-        : null;
-
-    if (!isValidToken(token)) {
+    if (!isAuthenticated(req)) {
       return res.status(401).json({ authenticated: false });
     }
 

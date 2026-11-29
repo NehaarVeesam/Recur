@@ -1,0 +1,40 @@
+Title: Longest Common Prefix
+Date: 2026-11-29
+Difficulty: Easy
+Tags: Array, String, Trie
+Platform: Leetcode-14
+Favorite: false
+Status: Need Revision
+
+Statement:
+Write a function to find the longest common prefix string amongst an array of strings.
+
+If there is no common prefix, return an empty string "".
+
+Approach: Approach 1
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+1. Take first string as reference
+2. Iterate over each character of the reference array
+3. Iterate over the remaining strings of array and compare the respective char
+4. if char doesn't exist due to length or chars doesnt match then return , there's no point in continuing
+5. Return the final answer
+
+Learning:
+1. Taking a string as reference and how to compare over iteration
+
+Mistakes:
+1. Didnt consider the length of other strings during comparison
+
+Code:
+# Approach 1
+class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        ans = ""
+        ref = strs[0]
+        for i in range(len(ref)):
+            for j in strs[1:]:
+                if i >= len(j) or ref[i] != j[i]:
+                    return ans
+            ans+=ref[i]
+        return ans

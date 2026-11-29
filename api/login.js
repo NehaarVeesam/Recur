@@ -1,26 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
-
-function getCredentials() {
-  return {
-    username: (process.env.R_Username || '').trim(),
-    password: process.env.R_Password ?? '',
-  };
-}
-
-function buildToken(username, password) {
-  return createHmac('sha256', password || 'recur')
-    .update(`recur:${username}`)
-    .digest('hex');
-}
-
-function safeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  try {
-    return timingSafeEqual(Buffer.from(a), Buffer.from(b));
-  } catch {
-    return false;
-  }
-}
+import { buildToken, getCredentials, safeEqual } from '../lib/auth.js';
 
 export default function handler(req, res) {
   try {
@@ -32,14 +10,14 @@ export default function handler(req, res) {
     const { username, password } = getCredentials();
     if (!username || !password) {
       return res.status(500).json({
-        error: 'Login credentials are not configured. Set R_Username and R_Password in Vercel env vars.',
+        error: 'Login credentials are not configured. Set R_Username and R_Password on the server.',
       });
     }
 
     let body = {};
     if (typeof req.body === 'string') {
       try {
-        body = JSON.parse(req.body || '{}');
+        body = JSON.parse(req.body || '{}') ?? {};
       } catch {
         return res.status(400).json({ error: 'Invalid JSON body' });
       }

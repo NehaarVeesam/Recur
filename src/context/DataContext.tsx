@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState, useRef, useCallb
 import { Problem, parseProblem, generateProblemText } from '../utils/parser';
 import { isDraftFilename } from '../utils/filename';
 import { loadStoredDraft, clearStoredDraft } from '../utils/draftStorage';
+import { authHeaders } from '../utils/authStorage';
 import toast from 'react-hot-toast';
 
 type LeaveConfirmFn = () => boolean;
@@ -114,7 +115,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setLoading(true);
         setError(null);
       }
-      const res = await fetch('/api/problems');
+      const res = await fetch('/api/problems', { headers: authHeaders() });
       if (!res.ok) throw new Error('Failed to fetch');
       const data = await res.json();
       const parsed = data.map((d: { filename: string; content: string }) => parseProblem(d.filename, d.content));
@@ -165,9 +166,9 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         filename: problemData.filename,
       };
       const content = generateProblemText(merged);
-      const res = await fetch(`/api/problems/${problemData.filename}`, {
+      const res = await fetch(`/api/problems/${encodeURIComponent(problemData.filename)}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
         body: JSON.stringify({
           content,
           renameTo: problemData.renameTo,
@@ -212,7 +213,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const deleteProblem = async (filename: string) => {
     try {
-      const res = await fetch(`/api/problems/${filename}`, { method: 'DELETE' });
+      const res = await fetch(`/api/problems/${encodeURIComponent(filename)}`, {
+        method: 'DELETE',
+        headers: authHeaders(),
+      });
       if (!res.ok) throw new Error('Failed to delete');
       await fetchProblems(true);
       if (selectedProblemInfo?.filename === filename) {

@@ -25,7 +25,7 @@ export interface Problem {
 }
 
 export function parseProblem(filename: string, content: string): Problem {
-  const lines = content.split('\n');
+  const lines = content.split(/\r?\n/);
   const problem: Partial<Problem> = {
     filename,
     title: '',

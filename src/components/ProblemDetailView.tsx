@@ -17,6 +17,7 @@ import { getDifficultyBadgeClass, getStatusButtonClass, getStatusTextClass, STAT
 import { useIsMobile } from '../hooks/useIsMobile';
 import { isTypingTarget } from '../hooks/useIsTypingTarget';
 import { CODE_LANGUAGE, PYTHON_EDITOR_OPTIONS } from '../utils/codeEditor';
+import { authHeaders } from '../utils/authStorage';
 import Editor from '@monaco-editor/react';
 import toast from 'react-hot-toast';
 
@@ -437,7 +438,7 @@ export const ProblemDetailView: React.FC = () => {
     try {
       const res = await fetch('/api/format-python', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: source }),
       });
       const data = await res.json().catch(() => ({}));

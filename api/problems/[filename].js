@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { isAuthenticated } from '../../lib/auth.js';
+import { isProblemFilename } from '../../lib/problemFilename.js';
 
 function parseBody(req) {
   if (typeof req.body === 'string') {
@@ -17,10 +19,7 @@ async function saveToDisk(filename, content, renameTo) {
   const dir = path.join(process.cwd(), 'problems');
   await fs.mkdir(dir, { recursive: true });
 
-  const targetFilename =
-    typeof renameTo === 'string' && renameTo.endsWith('.txt') && renameTo !== filename
-      ? renameTo
-      : filename;
+  const targetFilename = renameTo ?? filename;
 
   if (targetFilename !== filename) {
     try {
@@ -46,6 +45,8 @@ async function saveToDisk(filename, content, renameTo) {
 
 export default async function handler(req, res) {
   try {
+    if (!isAuthenticated(req)) return res.status(401).json({ error: 'Authentication required' });
+
     const filename = Array.isArray(req.query.filename)
       ? req.query.filename[0]
       : req.query.filename;
@@ -53,8 +54,14 @@ export default async function handler(req, res) {
     if (!filename || typeof filename !== 'string') {
       return res.status(400).json({ error: 'Filename is required' });
     }
-    if (!filename.endsWith('.txt')) {
-      return res.status(400).json({ error: 'Must be a .txt file' });
+    if (!isProblemFilename(filename)) {
+      return res.status(400).json({ error: 'Must be a .txt filename without a path' });
+    }
+
+    const body = req.method === 'POST' ? parseBody(req) : {};
+    if (body === null) return res.status(400).json({ error: 'Invalid JSON body' });
+    if (body.renameTo !== undefined && !isProblemFilename(body.renameTo)) {
+      return res.status(400).json({ error: 'Must be a .txt filename without a path' });
     }
 
     // Prefer Blob when configured (durable on Vercel)
@@ -62,8 +69,6 @@ export default async function handler(req, res) {
       const { removeProblem, saveProblem } = await import('../../lib/problemsStore.js');
 
       if (req.method === 'POST') {
-        const body = parseBody(req);
-        if (body === null) return res.status(400).json({ error: 'Invalid JSON body' });
         const target = await saveProblem(filename, body.content, body.renameTo);
         return res.status(200).json({ success: true, filename: target });
       }
@@ -74,8 +79,6 @@ export default async function handler(req, res) {
       }
     } else {
       if (req.method === 'POST') {
-        const body = parseBody(req);
-        if (body === null) return res.status(400).json({ error: 'Invalid JSON body' });
         if (typeof body.content !== 'string') {
           return res.status(400).json({ error: 'Content must be a string' });
         }

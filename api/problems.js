@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { isAuthenticated } from '../lib/auth.js';
 
 async function listFromDisk() {
   const dir = path.join(process.cwd(), 'problems');
@@ -14,6 +15,8 @@ async function listFromDisk() {
 
 export default async function handler(req, res) {
   try {
+    if (!isAuthenticated(req)) return res.status(401).json({ error: 'Authentication required' });
+
     if (req.method !== 'GET') {
       res.setHeader('Allow', 'GET');
       return res.status(405).json({ error: 'Method not allowed' });
