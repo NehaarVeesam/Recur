@@ -1,0 +1,65 @@
+Title: 3Sum
+Date: 2026-11-29
+Difficulty: Medium
+Tags: Array, Two Pointers, Sorting
+Platform: Leetcode-15
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
+
+Notice that the solution set must not contain duplicate triplets.
+
+Approach: Sorting + Two Pointer
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+1. Sort the array
+2. Two preliminary conditions 
+  - if nums[i] is already > 0 there's no point moving forward
+  - if nums[i] == nums[i-1] we have same number iteration
+3. Initialize j = i+1 , k = n-1 and run while loop j < k
+  - calculate total sum 
+  - if sum < 0 move left +=1 and sum > 0 move right -=1
+  - if sum == 0 append to answer 
+    - to avoid duplicates move j until a new number appears and same for k
+
+Learning:
+1. list → mutable → cannot be a set element.
+2. tuple → immutable → can be a set element
+3. When anything is sorted, try to think in terms of Two Pointers
+
+Mistakes:
+1. Didnt handle duplicates for j & k
+2. Brute force approach initially 
+3. Even for optimization considered 3 loops
+
+Code:
+# Sorting + Two Pointer Approach
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        ans = []
+        nums.sort()
+        n = len(nums)
+        for i in range(len(nums)-2):
+            if nums[i] > 0:
+                break
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+            j = i+1
+            k = n-1
+            while j < k:
+                s = nums[i] + nums[j] + nums[k]
+                if s > 0:
+                    k -= 1
+                elif s < 0:
+                    j += 1
+                else:
+                    ans.append([nums[i],nums[j],nums[k]])
+                    j+=1
+                    k-=1
+                    while j < k and nums[j] == nums[j-1]:
+                        j+=1
+                    while k > j and nums[k] == nums[k+1]:
+                        k-=1
+        return ans

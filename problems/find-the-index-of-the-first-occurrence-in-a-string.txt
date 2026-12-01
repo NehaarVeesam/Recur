@@ -1,0 +1,60 @@
+Title: Find the Index of the First Occurrence in a String
+Date: 2026-11-30
+Difficulty: Easy
+Tags: Two Pointers, Strings
+Platform: Leetcode-28
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given two strings needle and haystack, return the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack.
+
+Approach: Brute Force
+Time Complexity: O(nxm)
+Space Complexity: O(1)
+1. Iterate over the given string and when the initial char matches 
+2. Pass that index and check further till the length of target string 
+  - Return true if all matched
+  - Return false if anything missed
+
+Edge Cases 
+- Length of target > length of given 
+- If the initial char is at the end of string, and iterating over length of target , given string char doesn't exist
+
+Approach: Python Built In function
+Time Complexity: O(nxm)
+Space Complexity: O(1)
+Using inbuilt python find function
+
+Learning:
+- Python function - Find() function
+  string.find(target) 
+    - Returns the first index
+    - If not -1
+
+Mistakes:
+- Edge Cases
+
+Code:
+# Brute Force
+
+class Solution:
+    def strStr(self, s: str, target: str) -> int:
+        if len(s) < len(target):
+            return -1
+        def func(index):
+            for i in range(len(target)):
+                if index >= len(s) or target[i] != s[index]:
+                    return False
+                index+=1
+            return True
+        for i in range(len(s)):
+            if s[i] == target[0]:
+                if func(i):
+                    return i
+        return -1
+
+# Python inbuilt function
+class Solution:
+    def strStr(self, s: str, target: str) -> int:
+        return s.find(target)

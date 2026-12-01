@@ -1,0 +1,69 @@
+Title: Search Insert Position
+Date: 2026-12-01
+Difficulty: Easy
+Tags: Array, Binary Search
+Platform: Leetcode-35
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+
+You must write an algorithm with O(log n) runtime complexity.
+
+Approach: Binary Search
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Binary Search template 
+- mid == target return 
+- mid > target move to left 
+- mid < target move to right
+
+Edge Cases or Terminate Cases
+- First Element greater than target
+- Last Element less than target
+
+Learning:
+- Binary Search returning value 
+
+With the left <= right binary search template:
+- left ends up at the first possible position on the right side of the search space.
+- right ends up at the last possible position on the left side of the search space.
+
+3. Your golden rule
+What you want              Return
+Exact match                mid
+First element >= target    left
+First element > target     left
+Last element < target      right
+
+Mistakes:
+- Returning value
+
+Code:
+# Binary Search
+class Solution:
+    def searchInsert(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        left = 0
+        right = n-1
+
+        # Left Edge Case
+        if target < nums[0]:
+            return 0
+        
+        # Right Edge Case
+        if target > nums[-1]:
+            return n
+        
+        # Binary Search
+        while left<=right:
+            mid = (left+right) // 2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] > target:
+                right = mid-1
+            else:
+                left = mid+1
+        
+        return left
