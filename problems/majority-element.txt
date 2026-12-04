@@ -1,0 +1,76 @@
+Title: Majority Element
+Date: 2026-12-02
+Difficulty: Easy
+Tags: Array, Hash  Map, Sorting, Counting
+Platform: Leetcode-169
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an array nums of size n, return the majority element.
+
+The majority element is the element that appears more than ⌊n / 2⌋ times. You may assume that the majority element always exists in the array.
+
+Approach: Brute Force
+Time Complexity: O(n)
+Space Complexity: O(n)
+1. Create a dictionary d to store the frequency of each number.
+2. Iterate through nums and increment the frequency of each number.
+3. Calculate n/2.
+4. Iterate through the dictionary and return the element whose frequency is greater than n/2.
+
+Approach: Boyer Moore Voting Algorithm
+Time Complexity: O(n)
+Space Complexity: O(1)
+To avoid the space complexity of O(n)
+we are implementing the algorithm that is pair cancellation game 
+
+Initialize the candidate when count = 0
+- Same elements support the candidate (+1).
+- Different elements cancel one vote (-1).
+- When votes reach zero, we pick a new candidate.
+
+Learning:
+1. Dictionary Initializing shortcut using get function
+d.get(i,0) + 1
+
+2. Boyer Moore Majority Vote algorithm
+Important: Boyer-Moore isn't a general solution for every frequency problem. Its strength is finding elements above a specific frequency threshold.
+
+Whenever you encounter an array problem, ask yourself:
+- Is there a frequency-based condition?
+- Is there a threshold such as greater than n/2 or n/3?
+- Can I eliminate elements in pairs?
+- Can I avoid storing a frequency dictionary?
+
+Mistakes:
+
+
+Code:
+# Boyer Moore Voting Algorithm Approach
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:   
+        candidate = None
+        count = 0
+        for i in nums:
+            if count == 0:
+                candidate = i
+                count = 1
+            elif i == candidate:
+                count += 1
+            else:
+                count -= 1
+        return candidate
+
+# Brute force
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        n = len(nums)
+        d = {}
+        for i in nums:
+            d.get(i,0) + 1
+        
+        target = n/2
+        for key,value in d.items():
+            if value > target:
+                return key

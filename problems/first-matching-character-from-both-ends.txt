@@ -1,0 +1,39 @@
+Title: First Matching Character From Both Ends
+Date: 2026-12-04
+Difficulty: Easy
+Tags: Two Pointers, String
+Platform: Leetcode-3884
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a string s of length n consisting of lowercase English letters.
+
+Return the smallest index i such that s[i] == s[n - i - 1].
+
+If no such index exists, return -1.
+
+Approach: Two Pointer Approach
+Time Complexity: O(n)
+Space Complexity: O(1)
+1. Iterate left and right from both ends and check them whether they are equal or not
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Two Pointer Approach
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        left = 0
+        right = len(s) - 1 
+        while left <= right:
+            if s[left] == s[right]:
+                return left
+            else:
+                left += 1
+                right -= 1
+        return -1

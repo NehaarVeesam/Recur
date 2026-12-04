@@ -1,0 +1,66 @@
+Title: Valid Palindrome
+Date: 2026-12-04
+Difficulty: Easy
+Tags: Two Pointers, String
+Platform: Leetcode-125
+Favorite: false
+Status: Need Revision
+
+Statement:
+A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+
+Given a string s, return true if it is a palindrome, or false otherwise.
+
+Approach: Approach 1 - Brute Force
+Time Complexity: O(n)
+Space Complexity: O(n)
+1. Iterate over string if it is alpha numeric append to a new string 
+2. and then check whether it is palindrome or not
+
+Approach: Two Pointer Approach
+Time Complexity: O(n)
+Space Complexity: O(1)
+Instead of building a new string 
+With the same conditions check over the string 
+Iterate with two pointers and simultaneously check 
+
+Learning:
+1. Alphanumeric inbuilt check function
+- s[i].isalnum()
+
+2. Whenever Palindrome or that requires left and right to be checked , try fitting two pointer approach
+
+Mistakes:
+1. Didnt check the lower condition 
+
+Code:
+# Two Pointer Approach
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        left = 0
+        right = len(s) - 1
+
+        while left <= right:
+            if not s[left].isalnum():
+                left += 1
+            elif not s[right].isalnum():
+                right -= 1
+            elif s[left].lower() != s[right].lower():
+                return False
+            else:
+                left += 1
+                right -= 1
+        
+        return True
+
+
+# Brute force
+
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        ms = ""
+        for i in range(len(s)):
+            if s[i].isalnum():
+                ms += s[i].lower()
+        return ms == ms[::-1]
+        

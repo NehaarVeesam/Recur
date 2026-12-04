@@ -1,7 +1,7 @@
 Title: Find Missing Elements
 Date: 2026-08-04
 Difficulty: Easy
-Tags: Array, HashMap
+Tags: Array, Hash Map
 Platform: Leetcode-3731
 Favorite: false
 Status: Need Revision
@@ -61,4 +61,3 @@ class Solution:
             if nums[i] - nums[i-1] != 1:
                 func(nums[i-1],nums[i])
         return ans
-

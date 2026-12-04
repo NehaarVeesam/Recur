@@ -1,7 +1,7 @@
 Title: Sorted GCD Pair Queries
 Date: 2026-07-17
 Difficulty: Hard
-Tags: Array, HashMap, Math, Binary Search, Prefix Sum, Counting, Principle
+Tags: Array, Hash Map, Math, Binary Search, Prefix Sum, Counting, Principle
 Platform: Leetcode-3312
 Favorite: false
 Status: Need Revision
