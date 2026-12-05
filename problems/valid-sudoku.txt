@@ -1,0 +1,74 @@
+Title: Valid Sudoku
+Date: 2026-12-05
+Difficulty: Medium
+Tags: Array, Matrix
+Platform: LeetCode-36
+Favorite: false
+Status: Need Revision
+
+Statement:
+Determine if a 9 x 9 Sudoku board is valid. Only the filled cells need to be validated according to the following rules:
+
+Each row must contain the digits 1-9 without repetition.
+Each column must contain the digits 1-9 without repetition.
+Each of the nine 3 x 3 sub-boxes of the grid must contain the digits 1-9 without repetition.
+Note:
+
+A Sudoku board (partially filled) could be valid but is not necessarily solvable.
+Only the filled cells need to be validated according to the mentioned rules.
+
+Approach: Single Pass Approach
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+Brute force would be 
+- Checking each row, column, boxes
+
+To overcome this and try to solve it in single pass
+1. Create a list of 9 sets for Rows and Cols 
+2. Similarly a list of 9 sets representing elements of each box
+
+Start iterating over the matrix
+- Check element present in same row or col - if present return False
+- For checking box we need to find out which box number does it go to 
+as we know there are 9 boxes and each having 3x3 we try to divide
+0 1 2
+3 4 5 
+6 7 8
+
+So if we observe if we divide each i or j col we get 0 1 2 row wise and col wise 
+But to get numbers like 3 4 5 we need to multiply with row number and add the col number 
+
+So the formula would be for a sample i,j
+box_number = ( i // 3 ) * 3 + ( j // 3 ) 
+And check the element
+
+If element is not there, add to the set 
+
+Using set because , adding , checking takes O(1) time
+
+Learning:
+1. Instead of having 3 traversals , trying to forward in a single pass
+
+Mistakes:
+
+
+Code:
+# Single forward pass
+class Solution:
+    def isValidSudoku(self, board: list[list[str]]) -> bool:
+        rows = [set() for i in range(9)]
+        cols = [set() for i in range(9)]
+        boxes = [set() for i in range(9)]
+
+        for i in range(9):
+            for j in range(9):
+                if board[i][j] != ".":
+                    number = board[i][j]
+                    box_n = (i//3)*3 + (j//3)
+                    if number in rows[i] or number in cols[j] or number in boxes[box_n]:
+                        return False
+                    else:
+                        rows[i].add(number)
+                        cols[j].add(number)
+                        boxes[box_n].add(number)
+        return True

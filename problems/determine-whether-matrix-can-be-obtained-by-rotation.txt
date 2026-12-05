@@ -1,0 +1,53 @@
+Title: Determine Whether Matrix Can Be Obtained By Rotation
+Date: 2026-12-05
+Difficulty: Easy
+Tags: Array, Matrix
+Platform: LeetCode-1886
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given two n x n binary matrices mat and target, return true if it is possible to make mat equal to target by rotating mat in 90-degree increments, or false otherwise.
+
+Approach: Brute Force
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+1. We know that to rotate a matrix 90 degrees
+- Transpose
+- Reverse each row
+2. And max 3 rotations can be done as 4th rotation would be the same again
+3. Do the rotation inplace and check 3 times
+
+Learning:
+1. Bruteforce sometimes is the optimal or accepted solution
+2. we can directly compare matrices whether they are equal or not
+Python's list equality already compares nested lists element by element.
+
+Mistakes:
+1. Missed the edge case for 4th rotation that is both given matrice and target are same
+
+Code:
+# Brute force
+class Solution:
+    def findRotation(self, mat: list[list[int]], target: list[list[int]]) -> bool:
+        n = len(mat)
+        
+        def rotate_matrix(mat):
+            for i in range(n):
+                for j in range(n):
+                    if i < j:
+                        mat[i][j], mat[j][i] = mat[j][i], mat[i][j]
+
+            for i in mat:
+                i.reverse()
+    
+        if mat == target:
+            return True
+
+        for i in range(3):
+            rotate_matrix(mat)
+            if mat == target:
+                return True
+        
+        return False
+

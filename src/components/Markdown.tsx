@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 import { cn } from '../utils/cn';
 
@@ -35,7 +36,7 @@ export const Markdown: React.FC<MarkdownProps> = ({ content, className }) => {
       )}
     >
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
           table: ({ children }) => (
             <div className="not-prose my-4 w-full overflow-x-auto rounded-lg border border-white/10">

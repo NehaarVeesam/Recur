@@ -12,8 +12,8 @@ export const TopNav: React.FC = () => {
   } = useData();
 
   return (
-    <div className="flex flex-col md:flex-row md:h-16 border-b border-white/5 bg-[#0A0A0A]/80 backdrop-blur-md md:items-center justify-between px-4 md:px-6 sticky top-0 z-10 gap-3 safe-area-top py-3 md:py-0">
-      <div className="flex items-center gap-3 w-full md:w-auto flex-1 min-h-10">
+    <div className="flex flex-wrap md:flex-nowrap md:h-16 border-b border-white/5 bg-[#0A0A0A]/80 backdrop-blur-md items-center px-4 md:px-6 sticky top-0 z-10 gap-3 safe-area-top py-3 md:py-0">
+      <div className="flex items-center gap-3 flex-1 min-w-0 min-h-10">
         <SidebarToggle mode="open" />
         <div className="flex-1 flex items-center max-w-xl relative">
           <SearchIcon className="w-4 h-4 text-slate-500 absolute left-3" />
@@ -27,7 +27,7 @@ export const TopNav: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto shrink-0 pb-1 md:pb-0">
+      <div className="order-last md:order-none flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto shrink-0 pb-1 md:pb-0">
         <button
           onClick={createNewProblem}
           className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 text-sm text-indigo-300 border border-indigo-500/30 bg-indigo-500/10 rounded-md hover:bg-indigo-500/20 transition-colors"
@@ -75,6 +75,7 @@ export const TopNav: React.FC = () => {
           </div>
         </div>
       </div>
+      <img src="/recur-logo.svg" alt="Recur" width={32} height={32} className="shrink-0" />
     </div>
   );
 };

@@ -1,0 +1,121 @@
+Title: Simplify Path
+Date: 2026-12-05
+Difficulty: Medium
+Tags: String, Stack
+Platform: LeetCode-71
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an *absolute* path for a Unix-style file system, which always begins with a slash `'/'`. Your task is to transform this absolute path into its **simplified canonical path**.
+
+The *rules* of a Unix-style file system are as follows:
+
+- A single period `'.'` represents the current directory.
+- A double period `'..'` represents the previous/parent directory.
+- Multiple consecutive slashes such as `'//'` and `'///'` are treated as a single slash `'/'`.
+- Any sequence of periods that does **not match** the rules above should be treated as a **valid directory or** **file name**. For example, `'...'` and `'....'` are valid directory or file names.
+
+The simplified canonical path should follow these *rules*:
+
+- The path must start with a single slash `'/'`.
+- Directories within the path must be separated by exactly one slash `'/'`.
+- The path must not end with a slash `'/'`, unless it is the root directory.
+- The path must not have any single or double periods (`'.'` and `'..'`) used to denote current or parent directories.
+
+Return the **simplified canonical path**.
+
+Approach: Stack Approach
+Time Complexity: O(n)
+Space Complexity: O(n)
+Initially tried to check over character level but that is way complicated 
+So hint is to check directory level /directory/ to handle .. case
+
+So the approach is 
+1. Iterate over the path , when "/" is present 
+- check if directory is .. 
+  - if yes then remove the top element of stack
+- if not "" and "."
+  - then append the directory to stack 
+Make directory empty for next iteration
+
+2. if not just build the directory
+
+- Handling edge cases 
+- / is not present at end , so add it to cover up last dir
+- and based on conditions check the last dir and act upon
+
+Approach: Simplified Stack Approach
+Time Complexity: O(n)
+Space Complexity: O(n)
+To simplify things 
+Just store the directories in a list by using split 
+directories = list(path.split("/"))
+
+Now initialize a stack 
+
+Iterate over directories 
+- if dir is ".." -> pop the top of stack
+- if dir is not "" or "." -> valid dir , append to it 
+
+At last join them 
+"/" + "/".join(stack)
+
+Learning:
+1. If character level is complicated , check for word (string) level that eases up 
+2. "".join(list) -> joins all list elements with ""
+
+I would remember this one question whenever you solve a new problem:
+
+"Am I processing the input at the correct level of abstraction?"
+
+You initially tried to solve the problem at the character level. Once you moved to the directory level, the problem became much simpler.
+
+That is an important problem-solving skill that transfers to many DSA problems.
+
+Mistakes:
+1. Didnt handle edge cases better
+
+Code:
+# Simplified Stack Approach
+
+
+class Solution:
+    def simplifyPath(self, path: str) -> str:
+        stack = []
+        dirs = list(path.split("/"))
+
+        for i in dirs:
+            if i == "" or i == ".":
+                continue
+            elif i == "..":
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(i)
+
+        return "/" + "/".join(stack)
+
+
+# Stack Approach
+class Solution:
+    def simplifyPath(self, path: str) -> str:
+        stack = []
+        d = ""
+        path = path + "/"
+        for i in range(len(path)):
+            if path[i] == "/":
+                if d == "..":
+                    if stack:
+                        stack.pop()
+                else:
+                    if d != "" and d != ".":
+                        stack.append(d)
+                d = ""
+            else:
+                d += path[i]
+
+        if d not in (".", "..", ""):
+            stack.append(d)
+        return "/" + "/".join(stack)
+

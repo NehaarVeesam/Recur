@@ -1,4 +1,6 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
+import { clipboardMarkdown } from '../utils/clipboardMarkdown';
+import { Markdown } from './Markdown';
 import { cn } from '../utils/cn';
 
 const INDENT = '  ';
@@ -70,14 +72,30 @@ export type MarkdownTextareaProps = Omit<
   onChange: (value: string) => void;
 };
 
-/** Textarea with Tab / Shift+Tab indent for Markdown editing. */
+/** Markdown editor with rich-text paste, preview, and Tab / Shift+Tab indentation. */
 export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
   className,
   onKeyDown,
+  onPaste,
   onChange,
   value,
   ...rest
 }) => {
+  const [showPreview, setShowPreview] = useState(false);
+
+  const handlePaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    onPaste?.(e);
+    if (e.defaultPrevented) return;
+
+    const markdown = clipboardMarkdown(e.clipboardData);
+    if (!markdown) return;
+
+    e.preventDefault();
+    const textarea = e.currentTarget;
+    textarea.setRangeText(markdown, textarea.selectionStart, textarea.selectionEnd, 'end');
+    onChange(textarea.value);
+  };
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
       onKeyDown?.(e);
@@ -101,13 +119,32 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
   );
 
   return (
-    <textarea
-      {...rest}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      onKeyDown={handleKeyDown}
-      className={cn(className)}
-      spellCheck={false}
-    />
+    <div>
+      <div className="mb-2 flex justify-end">
+        <button
+          type="button"
+          aria-pressed={showPreview}
+          onClick={() => setShowPreview(!showPreview)}
+          className="rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-400 hover:text-white aria-pressed:border-indigo-500/40 aria-pressed:text-indigo-300"
+        >
+          Preview
+        </button>
+      </div>
+      {showPreview ? (
+        <div className="min-h-[160px] rounded-lg border border-white/10 bg-[#010101] p-3">
+          {value.trim() ? <Markdown content={value} /> : <p className="text-sm text-slate-500">Nothing to preview yet.</p>}
+        </div>
+      ) : (
+        <textarea
+          {...rest}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onPaste={handlePaste}
+          className={cn(className)}
+          spellCheck={false}
+        />
+      )}
+    </div>
   );
 };

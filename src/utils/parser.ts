@@ -24,6 +24,19 @@ export interface Problem {
   raw: string;
 }
 
+// Escape body lines that would otherwise be parsed as section labels or approach metadata.
+function isReservedLine(line: string, inApproach: boolean): boolean {
+  return /^(?:Statement:|Learning:|Mistakes:|Code:)/.test(line)
+    || /^Approach/i.test(line)
+    || (inApproach && /^(?:Time|Space) Complexity:/i.test(line));
+}
+
+function escapeSection(content = '', inApproach = false): string {
+  return content.split('\n').map(line => (
+    isReservedLine(line.replace(/^\\+/, ''), inApproach) ? '\\' + line : line
+  )).join('\n');
+}
+
 export function parseProblem(filename: string, content: string): Problem {
   const lines = content.split(/\r?\n/);
   const problem: Partial<Problem> = {
@@ -48,7 +61,13 @@ export function parseProblem(filename: string, content: string): Problem {
   let currentApproach: Approach | null = null;
 
   const storeSection = (section: string, lines: string[]) => {
-    const text = lines.join('\n').trim();
+    const text = section === 'code'
+      ? lines.join('\n').trim()
+      : lines.map(line => (
+        line.startsWith('\\') && isReservedLine(line.replace(/^\\+/, ''), section === 'approach')
+          ? line.slice(1)
+          : line
+      )).join('\n').replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, '');
     if (section === 'statement') problem.statement = text;
     else if (section === 'approach' && currentApproach) currentApproach.content = text;
     else if (section === 'learning') problem.learning = text;
@@ -140,22 +159,22 @@ export function generateProblemText(problem: Partial<Problem>): string {
   if (problem.lastRevised) text += `Last Revised: ${problem.lastRevised}\n`;
   
   text += '\nStatement:\n';
-  text += (problem.statement || '') + '\n';
+  text += escapeSection(problem.statement) + '\n';
 
   if (problem.approaches && problem.approaches.length > 0) {
     problem.approaches.forEach(app => {
       text += `\nApproach: ${app.title}\n`;
       if (app.timeComplexity) text += `Time Complexity: ${app.timeComplexity}\n`;
       if (app.spaceComplexity) text += `Space Complexity: ${app.spaceComplexity}\n`;
-      text += (app.content || '') + '\n';
+      text += escapeSection(app.content, true) + '\n';
     });
   }
   
   text += '\nLearning:\n';
-  text += (problem.learning || '') + '\n\n';
+  text += escapeSection(problem.learning) + '\n\n';
 
   text += 'Mistakes:\n';
-  text += (problem.mistakes || '') + '\n\n';
+  text += escapeSection(problem.mistakes) + '\n\n';
   
   text += 'Code:\n';
   text += (problem.code || '') + '\n';

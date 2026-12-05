@@ -1,0 +1,63 @@
+Title: Resulting String After Adjacent Removals
+Date: 2026-12-05
+Difficulty: Medium
+Tags: String, Stack
+Platform: LeetCode-3561
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a string s consisting of lowercase English letters.
+
+You must repeatedly perform the following operation while the string s has at least two consecutive characters:
+
+Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., 'a' and 'b', or 'b' and 'a').
+Shift the remaining characters to the left to fill the gap.
+Return the resulting string after no more operations can be performed.
+
+Note: Consider the alphabet as circular, thus 'a' and 'z' are consecutive.
+
+Approach: Stack Approach
+Time Complexity: O(n)
+Space Complexity: O(n)
+1. Create a stack
+2. Iterate over the string and check current char with stack top element
+3. If both of them have a difference of 1 pop out this cancels both this pair
+4. Handling a-z & z-a both of these have a difference of 25 so check this seperately
+
+Learning:
+1. ord(ch) gives the ascii number
+'a' - 97
+'z' - 122
+
+Stack Template Hints
+- A. Matching or nested structures
+- B. Adjacent elements that cancel each other
+- C. Previous or next greater/smaller element 
+
+3. A useful stack mental model
+Whenever you encounter a problem, ask yourself:
+- Do I need to remember previously encountered elements?
+- Does the current element interact primarily with the most recently retained element?
+- Do elements need to be processed in reverse order?
+- Do I need to maintain an increasing/decreasing sequence?
+
+Mistakes:
+1. Handling a-z pair
+
+Code:
+# Stack Approach
+
+class Solution:
+    def resultingString(self, s: str) -> str:
+        stack = []
+        for ch in s:
+            if stack:
+                diff = ord(ch) - ord(stack[-1])
+                if diff == 1 or diff == -1 or diff == 25 or diff == -25:
+                    stack.pop()
+                    continue
+
+            stack.append(ch)
+
+        return ''.join(stack)

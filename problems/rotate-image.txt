@@ -1,0 +1,54 @@
+Title: Rotate Image
+Date: 2026-12-04
+Difficulty: Medium
+Tags: Array, Math, Matrix
+Platform: LeetCode-48
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an n x n 2D matrix representing an image, rotate the image by 90 degrees (clockwise).
+
+You have to rotate the image in-place, which means you have to modify the input 2D matrix directly. DO NOT allocate another 2D matrix and do the rotation.
+
+Approach: Transformation 
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+1. Transpose the matrix 
+2. Reverse each list 
+
+These are the two simpler operations done to achieve the final required transformation
+
+Learning:
+Whenever you encounter a transformation problem, ask yourself three questions:
+- What is the final state? Understand where every element should go.
+- What relationship changes? Does a row become a column? Does the order reverse? Do indices change?
+- Can I break the transformation into simpler operations? Try to find operations that are easier to implement independently.
+
+There are two ways to approach these problems:
+- Brute-force thinking: How do I move every element to its destination?
+- Transformation thinking: What sequence of simpler operations produces the desired destination?
+
+Mistakes:
+- While transposing , dont swap the elements twice
+
+Code:
+# Transformation
+class Solution:
+    def rotate(self, matrix: list[list[int]]) -> None:
+        """
+        Do not return anything, modify matrix in-place instead.
+        """
+        rows = len(matrix)
+        cols = len(matrix[0])
+
+        for i in range(rows):
+            for j in range(cols):
+                # Swap the elements
+                if i < j: # to swap every element only once
+                    matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+        
+        for i in matrix:
+            i.reverse() # reverse each row
+        
+        
