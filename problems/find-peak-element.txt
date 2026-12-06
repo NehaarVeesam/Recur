@@ -1,0 +1,68 @@
+Title: Find Peak Element
+Date: 2026-12-06
+Difficulty: Medium
+Tags: Array, Binary Search
+Platform: LeetCode-162
+Favorite: false
+Status: Need Revision
+
+Statement:
+A peak element is an element that is strictly greater than its neighbors.
+
+Given a **0-indexed** integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
+
+You may imagine that `nums[-1] = nums[n] = -∞`. In other words, an element is always considered to be strictly greater than a neighbor that is outside the array.
+
+You must write an algorithm that runs in `O(log n)` time.
+
+Approach: Approach 1
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Handle boundary cases
+Set 
+l = 1
+r = n-2
+
+Start binary search 
+-   Increasing slope → move right.
+-   Decreasing slope → move left.   
+-   Peak → return.
+-   Valley → move right / left
+
+Learning:
+Sometimes all cases passes even then check boundary cases
+There are a few possibilities:
+-   Your tested inputs happened to find a peak before reaching a stuck state.
+-   The problematic branch wasn't triggered in your test cases.
+-   Some inputs might cause an infinite loop, even though many others work.
+
+Mistakes:
+
+
+Code:
+# Binary Search
+class Solution:
+    def findPeakElement(self, nums: list[int]) -> int:
+        n = len(nums)
+
+        if n == 1:
+            return 0
+
+        if nums[0] > nums[1]:
+            return 0
+        
+        if nums[-1] > nums[-2]:
+            return n-1
+        l = 1
+        r = n-2
+
+        while l <= r:
+            mid = (l+r) // 2
+            if nums[mid] > nums[mid-1] and nums[mid] > nums[mid+1]:
+                return mid
+            elif nums[mid-1] < nums[mid] and nums[mid] < nums[mid+1]:
+                l = mid + 1
+            elif nums[mid-1] > nums[mid] and nums[mid] > nums[mid+1]:
+                r = mid - 1
+            else:
+                l = mid + 1

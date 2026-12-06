@@ -1,0 +1,78 @@
+Title: Search a 2D Matrix
+Date: 2026-12-06
+Difficulty: Medium
+Tags: Array, Binary Search, Matrix
+Platform: LeetCode-74
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an `m x n` integer matrix `matrix` with the following two properties:
+
+-   Each row is sorted in non-decreasing order.
+-   The first integer of each row is greater than the last integer of the previous row.
+
+Given an integer `target`, return `true` *if* `target` *is in* `matrix` *or* `false` *otherwise*.
+
+You must write a solution in `O(log(m * n))` time complexity.
+
+Approach: Binary Search
+Time Complexity: O(log(m*n)
+Space Complexity: O(1)
+As it is an increasing 2d matrix 
+All we need to find out in which row and col can the element be present 
+So steps would be 
+1. Finding out the row 
+Check 1st elements of each row as binary search
+target row would be 1st element in right sample space
+
+and then on this target row 
+2. Finding out the col
+Binary search on this row items 
+
+Edge cases
+- 1st element and last element for quick return 
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Binary Search x2
+class Solution:
+    def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
+        rows = len(matrix)
+        cols = len(matrix[0])
+
+        top = 0
+        down = rows - 1
+        if matrix[0][0] > target:
+            return False
+        
+        if matrix[rows-1][cols-1] < target:
+            return False
+
+        while top <= down:
+            mid = ( top + down ) // 2
+            if matrix[mid][0] == target:
+                return True
+            elif matrix[mid][0] > target:
+                down = mid - 1
+            else:
+                top = mid + 1
+    
+        target_row = down
+        left = 0
+        right = cols - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if matrix[target_row][mid] == target:
+                return True
+            elif matrix[target_row][mid] > target:
+                right = mid - 1
+            else:
+                left = mid + 1
+        return False
+        

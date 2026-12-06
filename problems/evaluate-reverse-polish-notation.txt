@@ -1,0 +1,57 @@
+Title: Evaluate Reverse Polish Notation
+Date: 2026-12-06
+Difficulty: Medium
+Tags: Array, Math, Stack
+Platform: LeetCode-150
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an array of strings `tokens` that represents an arithmetic expression in a [Reverse Polish Notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation).
+
+Evaluate the expression. Return *an integer that represents the value of the expression*.
+
+**Note** that:
+
+-   The valid operators are `'+'`, `'-'`, `'*'`, and `'/'`.
+-   Each operand may be an integer or another expression.
+-   The division between two integers always **truncates toward zero**.
+-   There will not be any division by zero.
+-   The input represents a valid arithmetic expression in a reverse polish notation.
+-   The answer and all the intermediate calculations can be represented in a **32-bit** integer.
+
+Approach: Stack Approach
+Time Complexity: O(n)
+Space Complexity: O(n)
+1. Iterate over given array and append to stack 
+2. Whenever there is an operand, do that operation over prev 2 elements inserted
+
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Stack Approach
+class Solution:
+    def evalRPN(self, tokens: list[str]) -> int:
+        stack = []
+        for i in tokens:
+            if i in ("+", "-", "/", "*"):
+                n2 = int(stack.pop())
+                n1 = int(stack.pop())
+                if i == "+":
+                    stack.append(n1 + n2)
+                elif i == "-":
+                    stack.append(n1 - n2)
+                elif i == "*":
+                    stack.append(n1 * n2)
+                else:
+                    stack.append(int(n1 / n2))
+            else:
+                stack.append(i)
+
+        return int(stack[-1])
+
