@@ -1,6 +1,6 @@
 Title: Add Binary
 Date: 2026-07-23
-Difficulty: Easy
+Difficulty: Medium
 Tags: Math, Bit Manipulation, Simulation
 Platform: Leetcode-67
 Favorite: false

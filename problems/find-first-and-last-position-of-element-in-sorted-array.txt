@@ -1,0 +1,76 @@
+Title: Find First and Last Position of Element in Sorted Array
+Date: 2026-12-07
+Difficulty: Medium
+Tags: Array, Binary Search
+Platform: LeetCode-34
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
+
+If `target` is not found in the array, return `[-1, -1]`.
+
+You must write an algorithm with `O(log n)` runtime complexity.
+
+Approach: Binary Search
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Basically we need to find out first occurrence and second occurrence
+So two functions 
+
+First Occurrence
+Same binary search 
+- if mid == target -> that could be the first , and to find out first move to left 
+  - so r = mid - 1
+
+Last Occurrence 
+- if mid == target -> that could be the last, to extend move to right
+  - so l = mid + 1
+
+Learning:
+- Store the answer and move accordingly to avoid confusion
+
+Mistakes:
+
+
+Code:
+# Binary Search
+class Solution:
+    def searchRange(self, nums: list[int], target: int) -> list[int]:
+
+        def findFirst():
+            l, r = 0, len(nums) - 1
+            ans = -1
+
+            while l <= r:
+                mid = (l + r) // 2
+
+                if nums[mid] == target:
+                    ans = mid
+                    r = mid - 1
+                elif nums[mid] < target:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+
+            return ans
+
+        def findLast():
+            l, r = 0, len(nums) - 1
+            ans = -1
+
+            while l <= r:
+                mid = (l + r) // 2
+
+                if nums[mid] == target:
+                    ans = mid
+                    l = mid + 1
+                elif nums[mid] < target:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+
+            return ans
+
+        return [findFirst(), findLast()]

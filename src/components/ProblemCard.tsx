@@ -30,6 +30,12 @@ export const ProblemCard: React.FC<ProblemCardProps> = ({ problem, onClick }) =>
         {problem.title || problem.filename.replace('.txt', '')}
       </h3>
 
+      {problem.platform && (
+        <p className="mb-3 break-words text-xs text-slate-400">
+          Platform: {problem.platform}
+        </p>
+      )}
+
       <div className="flex-1">
         <div className="flex flex-wrap gap-1.5 mb-4">
           {problem.tags.slice(0, 3).map(tag => (

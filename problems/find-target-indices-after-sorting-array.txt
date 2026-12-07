@@ -1,0 +1,99 @@
+Title: Find Target Indices After Sorting Array
+Date: 2026-12-07
+Difficulty: Easy
+Tags: Array, Sorting, Counting, Binary Search
+Platform: LeetCode-2089
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **0-indexed** integer array `nums` and a target element `target`.
+
+A **target index** is an index `i` such that `nums[i] == target`.
+
+Return *a list of the target indices of* `nums` after *sorting* `nums` *in **non-decreasing** order*. If there are no target indices, return *an **empty** list*. The returned list must be sorted in **increasing** order.
+
+Approach: Dual Binary Search
+Time Complexity: O(nlogn)
+Space Complexity: O(1)
+Finding first and last occurrence after sorting
+
+Approach: Counting
+Time Complexity: O(n)
+Space Complexity: O(1)
+1. Counter1 -> number of values less than target value 
+2. Counter2 -> number of target values
+
+So counter1 is basically the starting number of that range
+counter2 is total number of target values
+
+return indices from [counter1, counter1+counter2]
+
+Learning:
+Sometimes simple counters are enough
+
+Mistakes:
+
+
+Code:
+# Counting 
+class Solution:
+    def targetIndices(self, nums: list[int], target: int) -> list[int]:
+        count1 = 0
+        count2 = 0
+        for i in nums:
+            if i < target:
+                count1+=1
+            elif i == target:
+                count2+=1
+        
+        ans = []
+        for i in range(count1, count1+count2):
+            ans.append(i)
+        return ans
+
+# Sorting + Binary Search
+class Solution:
+    def targetIndices(self, nums: list[int], target: int) -> list[int]:
+        n = len(nums)
+        nums.sort()
+
+        def first_occurence():
+            l = 0 
+            r = n - 1
+            first = None
+            while l <= r:
+                mid = (l + r) // 2
+                if nums[mid] == target:
+                    first = mid
+                    r = mid - 1
+                elif nums[mid] < target:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+            return first
+
+        def last_occurence():
+            l = 0 
+            r = n - 1
+            last = None
+            while l <= r:
+                mid = (l + r) // 2
+                if nums[mid] == target:
+                    last = mid
+                    l = mid + 1
+                elif nums[mid] < target:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+            return last
+
+        first = first_occurence()
+        last = last_occurence()
+        if first is not None and last is not None:
+            ans = []
+            for i in range(first, last+1):
+                ans.append(i)
+            return ans
+        else:
+            return []

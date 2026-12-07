@@ -1,0 +1,131 @@
+Title: Minimum Number of Food Buckets to Feed the Hamsters
+Date: 2026-12-07
+Difficulty: Medium
+Tags: String, Greedy
+Platform: LeetCode-2086
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **0-indexed** string `hamsters` where `hamsters[i]` is either:
+
+-   `'H'` indicating that there is a hamster at index `i`, or
+-   `'.'` indicating that index `i` is empty.
+
+You will add some number of food buckets at the empty indices in order to feed the hamsters. A hamster can be fed if there is at least one food bucket to its left or to its right. More formally, a hamster at index `i` can be fed if you place a food bucket at index `i - 1` **and/or** at index `i + 1`.
+
+Return *the minimum number of food buckets you should **place at empty indices** to feed all the hamsters or* `-1` *if it is impossible to feed all of them*.
+
+Approach: Greedy - List
+Time Complexity: O(n)
+Space Complexity: O(n)
+Keep all individual characters in a list
+
+Now start iterating over the list
+Over the iteration
+- If i is not Hamster then continue
+- If i is Hamster
+  - First check whether left adj is "R"
+  - Then Initially check for right adj as it will help further hamsters
+    - if it is "." -> Then replace it with "R", increment count
+  - Then check left adj 
+    - if it is "." -> replace it with "R" , increment count
+  - If none above conditions satisfy then return -1 
+
+Return count
+
+Approach: Greedy with O(1)
+Time Complexity: O(n)
+Space Complexity: O(1)
+The question is whether we had . adjacent to hamsters
+So the thing is check for right only as priority as it will help for further hamsters 
+
+So in this approach
+H . H . H
+H . . H H
+
+So at any position if we counted right to it  
+We skip 2 positions 
+. H - we count only 1
+. . - We don't care 
+
+So we skip 2 positions when we consider right 
+
+and if . . H 
+We anyways check both right and left
+If there are no ways then return -1
+
+Learning:
+Convert a string to list
+- l = list(string) converts each character into a list
+
+Mistakes:
+- Not handling conditions properly
+
+Code:
+# Greedy + O(1)
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        n = len(hamsters)
+        count = 0
+        i = 0
+
+        while i < n:
+            if hamsters[i] == "H":
+                if i + 1 < n and hamsters[i+1] == ".":
+                    count+=1
+                    i+=2
+                elif i > 0 and hamsters[i-1] == ".":
+                    count+=1
+                else:
+                    return -1
+            i += 1
+        return count
+
+
+# Greedy + List
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        n = len(hamsters)
+        count = 0
+        i = 0
+
+        while i < n:
+            if hamsters[i] == "H":
+                if i + 1 < n and hamsters[i+1] == ".":
+                    count+=1
+                    i+=2 # Not required to check next two characters
+                elif i > 0 and hamsters[i-1] == ".":
+                    count+=1
+                else:
+                    return -1
+            i += 1
+        return count
+
+# Greedy List
+class Solution:
+    def minimumBuckets(self, hamsters: str) -> int:
+        n = len(hamsters)
+        l = list(hamsters)
+        count = 0
+        for i in range(n):
+            if l[i] != "H":
+                continue
+
+            if l[i-1] == "R":
+                continue
+            
+            # Right adj
+            if i + 1 < n and l[i+1] == ".":
+                l[i+1] = "R"
+                count += 1
+            
+            # Left adj
+            elif i > 0 and l[i-1] == ".":
+                count += 1
+            
+            # Impossible case
+            else:
+                return -1
+        
+        return count

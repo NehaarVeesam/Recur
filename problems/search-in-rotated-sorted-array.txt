@@ -1,0 +1,112 @@
+Title: Search in Rotated Sorted Array
+Date: 2026-12-07
+Difficulty: Medium
+Tags: Array, Binary Search
+Platform: LeetCode-33
+Favorite: false
+Status: Need Revision
+
+Statement:
+There is an integer array `nums` sorted in ascending order (with **distinct** values).
+
+Prior to being passed to your function, `nums` is **possibly left rotated** at an unknown index `k` (`1 <= k < nums.length`) such that the resulting array is `[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]` (**0-indexed**). For example, `[0,1,2,4,5,6,7]` might be left rotated by `3` indices and become `[4,5,6,7,0,1,2]`.
+
+Given the array `nums` **after** the possible rotation and an integer `target`, return *the index of* `target` *if it is in* `nums`*, or* `-1` *if it is not in* `nums`.
+
+You must write an algorithm with `O(log n)` runtime complexity.
+
+Approach: Binary Search
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Step 1: Find the middle
+
+Divide the array into two halves.
+
+Step 2: Identify the sorted half
+
+-   If `nums[l] <= nums[mid]`, left half is sorted.
+    
+-   Otherwise, right half is sorted.
+    
+
+Step 3: Check where the target belongs
+
+-   Is target within the sorted half? Search there.
+    
+-   Otherwise, search the other half.
+    
+
+Step 4: Repeat
+
+Eliminate half the search space in every iteration.
+
+The array is sorted and rotated right 
+So there are two sorted arrays 
+Example - 4,5,6,7,0,1,2
+- Increasing sorted array [4,5,6,7]
+- Increasing sorted array [0,1,2]
+
+So the target element must be either in one of these array
+So using the mid & left 
+First we find out which array is properly sorted
+
+Left array sorted - if nums[l] <= nums[mid]
+example - [4,5,6,7]
+and now there are 2 conditions 
+- if target is present in this range 
+  - then in this range answer is present 
+    - so r = mid - 1
+  - if not in this range then definitely in right range
+    - so l = mid + 1
+
+# Right Half sorted
+Example - [6, 7, 8, 1, 2, 3, 4, 5]
+mid is 6 >= 1
+So right half is sorted (from mid to right)
+and now we have 2 conditions
+- if target is present in this half
+  - l = mid + 1
+- if not 
+  - r = mid - 1
+
+The golden rule to remember:
+
+-   If the target is inside the sorted half, search that half.
+    
+-   If the target is outside the sorted half, search the other half.
+
+
+
+Learning:
+1.  Identify the sorted half → check target range → eliminate one half → repeat.
+
+Mistakes:
+- not including <= for identifying mid element
+
+Code:
+# Binary Search
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        n = len(nums)
+        l = 0
+        r = n - 1
+        while l <= r:
+            mid = (l + r) // 2
+            if nums[mid] == target:
+                return mid
+
+            # Left half sorted
+            if nums[l] <= nums[mid]:
+                if nums[l] <= target < nums[mid]:
+                    r = mid - 1
+                else:
+                    l = mid + 1
+            else:
+                # Right half sorted
+                if nums[mid] < target <= nums[r]:
+                    l = mid + 1
+                else:
+                    r = mid - 1
+
+        return -1
+

@@ -2,6 +2,7 @@ Title: Best Time to Buy and Sell Stock
 Date: 2026-12-03
 Difficulty: Easy
 Tags: Array, Greedy, DP
+Platform: LeetCode-121
 Favorite: false
 Status: Need Revision
 
@@ -38,4 +39,3 @@ class Solution:
             if prices[i] < start:
                 start = prices[i]
         return ans
-        
