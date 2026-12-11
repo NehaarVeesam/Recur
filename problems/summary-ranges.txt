@@ -1,0 +1,56 @@
+Title: Summary Ranges
+Date: 2026-12-09
+Difficulty: Easy
+Tags: Array
+Platform: LeetCode-228
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **sorted unique** integer array `nums`.
+
+A **range** `[a,b]` is the set of all integers from `a` to `b` (inclusive).
+
+Return *the **smallest sorted** list of ranges that **cover all the numbers in the array exactly***. That is, each element of `nums` is covered by exactly one of the ranges, and there is no integer `x` such that `x` is in one of the ranges but not in `nums`.
+
+Each range `[a,b]` in the list should be output as:
+
+-   `"a->b"` if `a != b`
+-   `"a"` if `a == b`
+
+Approach: Simulate
+Time Complexity: O(n)
+Space Complexity: O(1)
+Key is to identify the range according to the question we need to understand 
+That there is a difference of 1 when there is a break in interval
+So for the interval we need start and end
+
+- Maintain a start
+- inorder to identify whether a single range is present then , compare start with the prev if both are same then we can say interval of 1, accordingly handle
+
+Learning:
+
+
+Mistakes:
+- Missed empty list case
+
+Code:
+# Simulate
+class Solution:
+    def summaryRanges(self, nums: list[int]) -> list[str]:
+        ans = []
+        start = 0
+        if not nums:
+            return []
+        for i in range(1,len(nums)):
+            if nums[i] != nums[i-1] + 1:
+                if start == i-1:
+                    ans.append(f"{nums[start]}")
+                else:
+                    ans.append(f"{nums[start]}->{nums[i-1]}")
+                start = i
+        if start == len(nums)-1:
+            ans.append(str(nums[-1]))
+        else:
+            ans.append(f"{nums[start]}->{nums[-1]}")
+        return ans

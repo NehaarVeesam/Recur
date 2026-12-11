@@ -1,0 +1,58 @@
+Title: Replace Elements in an Array
+Date: 2026-12-10
+Difficulty: Medium
+Tags: Array, Hash Map
+Platform: LeetCode-2295
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **0-indexed** array `nums` that consists of `n` **distinct** positive integers. Apply `m` operations to this array, where in the `ith` operation you replace the number `operations[i][0]` with `operations[i][1]`.
+
+It is guaranteed that in the `ith` operation:
+
+-   `operations[i][0]` **exists** in `nums`.
+-   `operations[i][1]` does **not** exist in `nums`.
+
+Return *the array obtained after applying all the operations*.
+
+Approach: Hash Map
+Time Complexity: O(n+m)
+Space Complexity: O(n)
+- For finding out the index of number instead of using .index()
+We need to use HashMap which retrieves in O(1)
+
+- Store every number and its index
+
+And then iterate over Operations
+  - Do the operations and 
+  - Pop the old ones
+
+Learning:
+Whenever you notice yourself repeatedly doing something like:
+-   Searching for an element in an array.
+-   Checking whether an element exists.
+-   Finding the index of an element.
+-   Counting occurrences of elements.
+-   Checking whether two values are related.
+
+We use HashMap !!
+
+Mistakes:
+
+
+Code:
+# HashMap
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        d = {}
+        for i in range(len(nums)):
+            d[nums[i]] = i
+        
+        for i in operations:
+            index = d[i[0]]
+            nums[index] = i[1]
+            d.pop(i[0])
+            d[i[1]] = index
+        
+        return nums

@@ -1,0 +1,62 @@
+Title: Spiral Matrix
+Date: 2026-12-09
+Difficulty: Medium
+Tags: Array, Matrix, Simulation
+Platform: LeetCode-54
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an `m x n` `matrix`, return *all elements of the* `matrix` *in spiral order*.
+
+Approach: Simulation
+Time Complexity: O(nxm)
+Space Complexity: O(1)
+Simply we need 4 corners to understand whats happening
+To simplify 4 directions 
+direction 1 -> from left to right with row freezed
+direction 2 -> from top to bottom with column freezed
+direction 3 -> from right to left with row freezed
+direction 4 -> from bottom to top with column freezed
+and then loop this 
+
+So simple i,j doesnt work 
+4 variables
+while left<=right and top<= bottom
+Run those four loops accordingly
+
+Learning:
+i,j are insufficient , 4 vertices needs to be used properly
+
+Mistakes:
+
+
+Code:
+# Simulation
+class Solution:
+    def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
+        m = len(matrix)
+        n = len(matrix[0])
+
+        ans = []
+        top , bottom = 0, m-1
+        left , right = 0, n-1
+        while left <= right and top <= bottom:
+            for i in range(left, right+1):
+                ans.append(matrix[top][i])
+            top += 1
+            if top > bottom:
+                break
+            for i in range(top, bottom+1):
+                ans.append(matrix[i][right])
+            right -= 1
+            if left > right:
+                break
+            for i in range(right, left-1, -1):
+                ans.append(matrix[bottom][i])
+            bottom -= 1
+            for i in range(bottom, top-1, -1):
+                ans.append(matrix[i][left])
+            left += 1
+
+        return ans

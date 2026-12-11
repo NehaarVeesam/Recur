@@ -1,0 +1,73 @@
+Title: Find Minimum in Rotated Sorted Array
+Date: 2026-12-08
+Difficulty: Medium
+Tags: Array, Binary Search
+Platform: LeetCode-153
+Favorite: false
+Status: Need Revision
+
+Statement:
+Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
+
+-   `[4,5,6,7,0,1,2]` if it was rotated `4` times.
+-   `[0,1,2,4,5,6,7]` if it was rotated `7` times.
+
+Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.
+
+Given the sorted rotated array `nums` of **unique** elements, return *the minimum element of this array*.
+
+You must write an algorithm that runs in `O(log n) time`.
+
+Approach: Binary Search
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Initalize left = 0, right = n-1
+
+Start while l < r
+Basically the concept is to find out the inflection point, where there is sudden change 
+As we know in a rotated sorted array there are 2 sorted arrays
+
+Finding out the inflection point involves comparing mid element with right element
+Because left doesnt matter
+
+- mid > r
+  - which indicates definitely there is a smaller element to the right
+  - so l = mid + 1
+- else ( mid < r)
+  - 2 cases - either this can be smallest element or it exists to left
+  - so r = mid
+
+and when we use l < r
+at last when l always points to the first element of right space that is the least element 
+so return nums[l]
+
+or else if l == r at final 
+store that and return or , based on condition check and return
+
+Learning:
+## 1. Use `while l <= r` — Search for an exact target
+
+Use this when you want to find an element, and your search space contains both `l` and `r` (inclusive).
+
+## 2. Use `while l < r` — Converge to one answer
+
+Use this when you want to narrow the search space until only one candidate remains.
+
+Mistakes:
+
+
+Code:
+# Binary Search
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        n = len(nums)
+        l = 0
+        r = n - 1
+        while l < r:
+            mid = (l+r) // 2
+            if nums[mid] > nums[r]:
+                l = mid + 1
+            else:
+                r = mid
+        return nums[l]
+

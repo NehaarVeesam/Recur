@@ -1,0 +1,97 @@
+Title: Minimum Average Difference
+Date: 2026-12-08
+Difficulty: Medium
+Tags: Array, Prefix Sum
+Platform: LeetCode-2256
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **0-indexed** integer array `nums` of length `n`.
+
+The **average difference** of the index `i` is the **absolute** **difference** between the average of the **first** `i + 1` elements of `nums` and the average of the **last** `n - i - 1` elements. Both averages should be **rounded down** to the nearest integer.
+
+Return *the index with the **minimum average difference***. If there are multiple such indices, return the **smallest** one.
+
+**Note:**
+
+-   The **absolute difference** of two numbers is the absolute value of their difference.
+-   The **average** of `n` elements is the **sum** of the `n` elements divided (**integer division**) by `n`.
+-   The average of `0` elements is considered to be `0`.
+
+Approach: Prefix SUm
+Time Complexity: O(n)
+Space Complexity: O(1)
+Calculate total sum , initialize prefix sum to 0
+
+Iterate over the array
+  - Update prefix sum
+  - Calculate first sum 
+  - Last sum is nothing but (Total sum - prefix sum)
+  - Calculate the absolute difference and update answer accordingly
+
+
+
+Learning:
+Initially tried with using additional list (prefix sum and suffix sum)
+Later replaced with a single prefix_sum variable 
+
+Mistakes:
+Maintained seperately prefix sum and suffix sum as lists
+Didnt handle last case - where i == n-1
+
+Code:
+# Prefix sum
+class Solution:
+    def minimumAverageDifference(self, nums: list[int]) -> int:
+        ans = 0
+        min_diff = 100000000
+        n = len(nums)
+        prefix_sum = 0
+        total_sum = sum(nums)
+        
+        for i in range(n):
+            prefix_sum += nums[i]
+            first_sum = prefix_sum // (i+1)
+            last_sum = total_sum - prefix_sum
+            if i != n-1:
+                last_sum = last_sum // (n-1-i)
+            difference = abs(first_sum - last_sum)
+            if difference < min_diff:
+                min_diff = difference
+                ans = i
+        
+        return ans
+
+# Prefix sum using lists
+class Solution:
+    def minimumAverageDifference(self, nums: list[int]) -> int:
+        ans = 0
+        min_diff = 100000000
+        n = len(nums)
+        prefix_sum = []
+        suffix_sum = [0]
+
+        prefix = 0
+        for i in range(n):
+            prefix = prefix + nums[i]
+            prefix_sum.append(prefix)
+        
+        suffix = 0
+        for i in range(n-1,0,-1):
+            suffix = suffix + nums[i]
+            suffix_sum.append(suffix)
+        
+        suffix_sum.reverse()
+        
+        for i in range(n):
+            first_sum = prefix_sum[i] // (i+1)
+            last_sum = 0
+            if i != n-1:
+                last_sum = suffix_sum[i] // (n-1-i)
+            difference = abs(first_sum - last_sum)
+            if difference < min_diff:
+                min_diff = difference
+                ans = i
+        
+        return ans

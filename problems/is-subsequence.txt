@@ -1,0 +1,43 @@
+Title: Is Subsequence
+Date: 2026-12-11
+Difficulty: Easy
+Tags: String, Two Pointers
+Platform: LeetCode-383
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
+
+A **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `"ace"` is a subsequence of `"abcde"` while `"aec"` is not).
+
+Approach: Two Pointer 
+Time Complexity: O(m+n)
+Space Complexity: O(1)
+Initialize two pointers i,j = 0,0 
+Iterate until i < m and j < n
+- if both are equal -> increment i
+  Whatever increment j 
+
+Because order matters , so we need to get that i until we find it
+
+And at last if i is m which means every char is found return True
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def isSubsequence(self, s: str, t: str) -> bool:
+        m = len(s)
+        n = len(t)
+
+        i , j = 0, 0
+        while i < m and j < n:
+            if s[i] == t[j]:
+                i += 1
+            j += 1
+        return i == m

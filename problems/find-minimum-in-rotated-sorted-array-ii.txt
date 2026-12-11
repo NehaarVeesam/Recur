@@ -1,0 +1,58 @@
+Title: Find Minimum in Rotated Sorted Array II
+Date: 2026-12-08
+Difficulty: Hard
+Tags: Array, Binary Search
+Platform: LeetCode-154
+Favorite: false
+Status: Need Revision
+
+Statement:
+Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0, 1, 4, 4, 5, 6, 7]` might become:
+
+-   `[4, 5, 6, 7, 0, 1, 4]` if it was rotated `4` times.
+-   `[0, 1, 4, 4, 5, 6, 7]` if it was rotated `7` times.
+
+Notice that **rotating** an array `[a[0], a[1], a[2], ..., a[n-1]]` 1 time results in the array `[a[n-1], a[0], a[1], a[2], ..., a[n-2]]`.
+
+Given the sorted rotated array `nums` that may contain **duplicates**, return *the minimum element of this array*.
+
+You must decrease the overall operation steps as much as possible.
+
+Approach: Binary Search
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Here there are duplicates
+Handling it is the biggest fix
+
+As we know trying to detect inflection point
+- if mid > r -> move right -> l = mid + 1
+- if mid < r -> this can be value -> r = mid
+- if mid == r
+  - 2 possibilities - either right side has answer or left side has answer
+  - We just cant do any comparison operation to check because l will always be equal to m or > m
+  - So all we can do is reduce the search space
+  - `r -= 1` is safe because `nums[r] == nums[mid]`, so `r` is redundant.
+
+Learning:
+Handling duplicates
+Reducing the search space is one of the option 
+
+Mistakes:
+
+
+Code:
+# Binary Search
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        l, r = 0, len(nums) - 1
+        while l < r:
+            if nums[l] < nums[r]:
+                return nums[l]
+            mid = (l + r) // 2
+            if nums[mid] > nums[r]:
+                l = mid + 1
+            elif nums[mid] < nums[r]:
+                r = mid
+            else:
+                r -= 1
+        return nums[l]
