@@ -1,0 +1,45 @@
+Title: Subsets II
+Date: 2026-12-14
+Difficulty: Medium
+Tags: Array, Backtracking
+Platform: LeetCode-90
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an integer array `nums` that may contain duplicates, return *all possible* *(the power set)*.
+
+The solution set **must not** contain duplicate subsets. Return the solution in **any order**.
+
+Approach: Backtracking
+Same as Combination Sum II
+
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Backtracking - Loop Recursion
+class Solution:
+    def subsetsWithDup(self, nums: list[int]) -> list[list[int]]:
+        ans = []
+        nums.sort()
+        n = len(nums)
+
+        def func(i,l):
+            ans.append(l.copy())
+
+            for j in range(i,n):
+                # duplicate condition
+                if j > i and nums[j] == nums[j-1]:
+                    continue
+                # j > i indicates another fresh iteration with same element so skip    
+                l.append(nums[j])
+                func(j+1,l)
+                l.pop()
+                
+        func(0,[])
+        return ans

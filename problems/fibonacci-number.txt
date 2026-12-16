@@ -1,0 +1,44 @@
+Title: Fibonacci Number
+Date: 2026-12-12
+Difficulty: Easy
+Tags: Math, Recursion, DP
+Platform: LeetCode-509
+Favorite: false
+Status: Need Revision
+
+Statement:
+The **Fibonacci numbers**, commonly denoted `F(n)` form a sequence, called the **Fibonacci sequence**, such that each number is the sum of the two preceding ones, starting from `0` and `1`. That is,
+
+```
+F(0) = 0, F(1) = 1
+F(n) = F(n - 1) + F(n - 2), for n > 1.
+```
+
+Given `n`, calculate `F(n)`.
+
+Approach: Recursion
+Time Complexity: O(2^n)
+Space Complexity: O(1)
+- There are two base cases 
+  - i == 0 return 0 
+  - i == 1 return 1
+and then return func(i) + func(i-1)
+
+Learning:
+This is return based recursion 
+where the calculation is done on func(i) + func(i-1)
+
+Mistakes:
+
+
+Code:
+# Recursion
+class Solution:
+    def fib(self, n: int) -> int:
+        def func(i):
+            if i == 0:
+                return 0
+            if i == 1:
+                return 1
+            return func(i-1) + func(i-2)
+        return func(n)

@@ -1,0 +1,62 @@
+Title: Combination Sum 2
+Date: 2026-12-14
+Difficulty: Medium
+Tags: Array, Backtracking
+Platform: LeetCode-40
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a collection of candidate numbers (`candidates`) and a target number (`target`), find all unique combinations in `candidates` where the candidate numbers sum to `target`.
+
+Each number in `candidates` may only be used **once** in the combination.
+
+**Note:** The solution set must not contain duplicate combinations.
+
+Approach: Approach 1
+Now with the same combination sum 
+the only thing that needs to be handled is duplicates 
+So we first sort the array 
+
+And now simply the logic is to start with the branch which was already started 
+Something like
+[1,1,2]
+ 
+i = 0 we started with 1 and we complete the recursion 
+i = 1 now again the branch starts with 1 
+so to avoid this 
+we had i = 0 
+j = 0 start with 1 complete
+j = 1 again 1 .. so to avoid j > i and nums[j] == nums[j-1] we just skip this loop 
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Backtracking
+class Solution:
+    def combinationSum2(self, nums: list[int], target: int) -> list[list[int]]:
+        nums.sort()
+        ans = []
+        n = len(nums)
+
+        def func(i, l, current_sum):
+            if current_sum == target:
+                ans.append(l.copy())
+                return
+
+            if current_sum > target:
+                return
+
+            for j in range(i,n):
+                if j > i and nums[j] == nums[j-1]:
+                    continue
+                l.append(nums[j])
+                func(j+1, l, current_sum + nums[j])
+                l.pop()
+
+        func(0,[],0)
+        return ans

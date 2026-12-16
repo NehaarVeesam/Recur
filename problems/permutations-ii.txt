@@ -1,0 +1,55 @@
+Title: Permutations II
+Date: 2026-12-15
+Difficulty: Medium
+Tags: Array, Backtracking, Sorting
+Platform: LeetCode-47
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a collection of numbers, `nums`, that might contain duplicates, return *all possible unique permutations **in any order**.*
+
+Approach: Backtracking
+Similar to permuations 1
+- the thing that needs to be handled is handling duplicates 
+
+So to avoid duplicates 
+in generating subsequences we used j>i and nums[j] == nums[j-1] -> continue
+But here we should iterate from start again so 
+The handling could be the previous one was not selected 
+- because if previous was not selected and somehow it came here -> that means its a duplicate redudancy 
+So now we check with prev element so
+- i>0 and nums[j] == nums[j-1] and selected[j-1]=-1 -> we continue 
+Rest same
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def permuteUnique(self, nums: list[int]) -> list[list[int]]:
+        ans = []
+        nums.sort()
+        n = len(nums)
+        selected = [-1 for i in range(n)]
+
+        def func(l):
+            if len(l) == n:
+                ans.append(l.copy())
+                return
+
+            for j in range(n):
+                if selected[j] == -1:
+                    if j > 0 and nums[j] == nums[j-1] and selected[j-1] == -1:
+                        continue
+                    l.append(nums[j])
+                    selected[j] = 1
+                    func(l)
+                    selected[j] = -1
+                    l.pop()
+            
+        func([])
+        return ans

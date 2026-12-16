@@ -1,0 +1,56 @@
+Title: Generate Parentheses
+Date: 2026-12-15
+Difficulty: Medium
+Tags: String, Backtracking
+Platform: LeetCode-22
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given `n` pairs of parentheses, write a function to *generate all combinations of well-formed parentheses*.
+
+Approach: Backtracking
+As we know for given n 
+- there will be n open brackets, n closed brackets , -> so total length - 2n
+
+Base case 
+- if length is 2n append to list
+
+States 
+- open_count -> count of open brackets
+- closed_count -> count of closed brackets
+- s -> running string
+
+Traditional recursion
+- inorder to pick open bracket count must be less than n 
+  - then call the function with updated values
+- for closed bracket there must be atleast 1 additional open bracket 
+  - so open_count - closed_count > 1 then append the closed bracket and call function
+
+As we know we are passing only valid conditions using base case we will get correct answers
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Backtracking
+class Solution:
+    def generateParenthesis(self, n: int) -> list[str]:
+        ans = []
+        
+        def func(s, open_c, closed_c):
+            if len(s) == 2*n:
+                ans.append(s)
+                return
+            
+            if open_c < n:
+                func(s+"(", open_c+1, closed_c)
+            
+            if open_c - closed_c > 0:
+                func(s+")", open_c, closed_c+1)
+        
+        func("", 0, 0)
+        return ans

@@ -1,0 +1,67 @@
+Title: Permutations
+Date: 2026-12-15
+Difficulty: Medium
+Tags: Array, Backtrackin
+Platform: LeetCode-46
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an array `nums` of distinct integers, return all the possible . You can return the answer in **any order**.
+
+Approach: Backtracking
+Similar to generating subsequences , but there we have been checking for only forward elements this time we can start from first element to get all combinations
+
+States 
+- i -> Index 
+- l -> Running list 
+
+- Base case
+  - inorder to append to answer we definitely need to have length same 
+  - so if len(l) == n -> append [as this is loop based recursion we allow only valid ones]
+
+But not having same combinations again and again but starting from first element
+we just want to avoid same duplicate element
+
+so carry a [-1]*n saying whether this was visited or not 
+
+- now in for loop j in (0,n)
+  - if the element was not selected 
+    - append 
+    - mark selected
+    - call next func(j+1,l)
+    - undo selection
+    - undo append
+
+- eventually we will have the answer
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Backtracking
+class Solution:
+    def permute(self, nums: list[int]) -> list[list[int]]:
+        ans = []
+        n = len(nums)
+        selected = [-1 for i in range(n)]
+
+        def func(l):
+            if len(l) == n:
+                ans.append(l.copy())
+                return 
+            
+            for j in range(n):
+                if selected[j] == -1:
+                    l.append(nums[j])
+                    selected[j] = 1
+                    func(l)
+                    l.pop()
+                    selected[j] = -1
+        
+        func([])
+        return ans
+                    

@@ -1,0 +1,50 @@
+Title: Replace All Digits with Characters
+Date: 2026-12-13
+Difficulty: Easy
+Tags: String
+Platform: LeetCode-1844
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given a **0-indexed** string `s` that has lowercase English letters in its **even** indices and digits in its **odd** indices.
+
+You must perform an operation `shift(c, x)`, where `c` is a character and `x` is a digit, that returns the `xth` character after `c`.
+
+-   For example, `shift('a', 5) = 'f'` and `shift('x', 0) = 'x'`.
+
+For every **odd** index `i`, you want to replace the digit `s[i]` with the result of the `shift(s[i-1], s[i])` operation.
+
+Return `s` after replacing all digits. It is **guaranteed** that `shift(s[i-1], s[i])` will never exceed `'z'`.
+
+**Note** that `shift(c, x)` is **not** a preloaded function, but an operation *to be implemented* as part of the solution.
+
+Approach: Approach 1
+Time Complexity: O(n)
+Space Complexity: O(1)
+As at even positions char is present and at odd position number is present 
+Use both of them to shift and appeand to answer
+
+Learning:
+Getting ascii number 
+- ord('a')
+
+Converting ascii number to string
+- chr(67)
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def replaceDigits(self, s: str) -> str:
+        def shift(c, x):
+            given = ord(c)
+            given += x
+            return chr(given)
+
+        for i in range(len(s)):
+            if i % 2 != 0:
+                ch = shift(s[i-1], int(s[i]))
+                s = s[:i] + ch + s[i+1:] 
+        return s

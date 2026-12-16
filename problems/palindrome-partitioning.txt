@@ -1,0 +1,58 @@
+Title: Palindrome Partitioning
+Date: 2026-12-15
+Difficulty: Medium
+Tags: String, Backtracking
+Platform: LeetCode-131
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a string `s`, partition `s` such that every of the partition is a . Return *all possible palindrome partitioning of* `s`.
+
+Approach: Backtracking
+So we are given a string 
+n -> length of string
+Base cases 
+- if index is n then append to ans , return we just completed
+- just append s to list because only valid ones are allowed further into recursion
+
+States 
+- i -> carries the index
+- l -> carrying strings
+
+- carry only forward so 
+  - j in range(i,n)
+    - substring is s[i:j+1] if palindrome
+      - append to list 
+      - call next function
+      - undo append to list 
+return ans
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Backtracking
+class Solution:
+    def partition(self, s: str) -> list[list[str]]:
+        ans = []
+        n = len(s)
+
+        def func(i, l):
+            if i == n:
+                ans.append(l.copy())
+                return 
+
+            for j in range(i, n):
+                substring = s[i:j+1]
+                if substring != substring[::-1]:
+                    continue
+                l.append(substring)
+                func(j+1, l)
+                l.pop()
+
+        func(0,[])
+        return ans

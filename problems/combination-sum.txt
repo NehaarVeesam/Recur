@@ -1,0 +1,60 @@
+Title: Combination Sum
+Date: 2026-12-14
+Difficulty: Medium
+Tags: Array, Backtracking
+Platform: LeetCode-39
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an array of **distinct** integers `candidates` and a target integer `target`, return *a list of all **unique combinations** of* `candidates` *where the chosen numbers sum to* `target`*.* You may return the combinations in **any order**.
+
+The **same** number may be chosen from `candidates` an **unlimited number of times**. Two combinations are unique if the of at least one of the chosen numbers is different.
+
+The test cases are generated such that the number of unique combinations that sum up to `target` is less than `150` combinations for the given input.
+
+Approach: BackTracking
+- states
+  - i -> iterative for each element in nums
+  - l -> Append the element to list
+  - current_sum -> for validation and base case
+- Base cases
+  - if sum is target -> append to answer and return 
+  - if sum > target -> there's no use further so return 
+
+- Now loop recursion acts in place
+  - this is like finding out the available choices for each state 
+  - we iterate from from j = i to n 
+    - we append the element, update sum and call func(j+1, l, sum)
+    - and we pop the element , to make it fresh for next call 
+
+Learning:
+- Loop recursion
+
+-   `l.copy()`: Important because otherwise all stored answers would reference the same mutable list.
+-   `l.pop()`: Reverts the choice after exploring a branch.
+
+Mistakes:
+
+
+Code:
+# BackTracking
+class Solution:
+    def combinationSum(self, nums: list[int], target: int) -> list[list[int]]:
+        ans = []
+        n = len(nums)
+        def func(i,l,current_sum):
+            if current_sum == target:
+                ans.append(l.copy())
+                return
+
+            if current_sum > target:
+                return 
+            
+            for j in range(i,n):
+                l.append(nums[j])
+                func(j, l, current_sum + nums[j])
+                l.pop()
+        
+        func(0,[],0)
+        return ans

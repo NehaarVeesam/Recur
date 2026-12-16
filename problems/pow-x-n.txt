@@ -1,0 +1,55 @@
+Title: Pow(x, n)
+Date: 2026-12-12
+Difficulty: Medium
+Tags: Math, Recursion
+Platform: LeetCode-50
+Favorite: false
+Status: Need Revision
+
+Statement:
+Implement [pow(x, n)](http://www.cplusplus.com/reference/valarray/pow/), which calculates `x` raised to the power `n` (i.e., `xn`).
+
+Approach: Recursion - Binary Exponentiation
+Time Complexity: O(logn)
+Space Complexity: O(1)
+Basically the question is multiplication of same element
+- n * n * n * n.... m times
+
+So the base cases are 
+- i == 0 -> power of 0 is 1
+- i == 1 -> we return n 
+
+Now instead of multipling same number m times
+n power 4 is n power 2 * n power 2
+n power 5 is n power 2 * n power 2 * n 
+
+So if m is even we just divide by half 
+and if m is odd we just do same and multiply with n
+
+To handle negative power
+we just calculate the same power positive and divide by 1 to get the same answer
+
+Learning:
+Understand binary exponentiation
+
+Mistakes:
+
+
+Code:
+# Binary Exponentiation
+class Solution:
+    def myPow(self, x: float, n: int) -> float:
+        def func(i):
+            if i == 0:
+                return 1
+            if i == 1:
+                return x
+            temp = func(i//2)
+            if i % 2 == 0:
+                return temp * temp
+            else:
+                return x * temp * temp
+        if n < 0:
+            return 1 / func(abs(n))
+        
+        return func(abs(n))
