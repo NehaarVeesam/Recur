@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Matrix, Simulation
 Platform: LeetCode-54
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an `m x n` `matrix`, return *all elements of the* `matrix` *in spiral order*.
@@ -24,12 +23,6 @@ So simple i,j doesnt work
 4 variables
 while left<=right and top<= bottom
 Run those four loops accordingly
-
-Learning:
-i,j are insufficient , 4 vertices needs to be used properly
-
-Mistakes:
-
 
 Code:
 # Simulation

@@ -1,12 +1,11 @@
 # Recur
 
-A local-first journal for tracking Data Structures and Algorithms practice — approaches, mistakes, revisions, and Python solutions, stored as plain text files you own.
+A local-first journal for tracking Data Structures and Algorithms practice — approaches and Python solutions, stored as plain text files you own.
 
 ---
 ## Features
 
-- Structured problem logs with overview, approaches, learning, mistakes, and code sections
-- Revision queue for problems marked *Need Revision*
+- Structured problem logs with overview, approaches, and code sections
 - Python editor with syntax highlighting and optional formatting via [Black](https://black.readthedocs.io/)
 - Search, sort, and filter by difficulty, tags, favorites, and recency
 - Analytics dashboard for progress and topic coverage
@@ -45,7 +44,7 @@ variables and redeploy.
 
 Problem logs are saved in the `problems/` directory at the project root. The app starts with an empty journal — add problems from the UI or by creating `.txt` files yourself. To load optional demo entries, run `npm run restore-seed`.
 
-Files use a simple key–section format (`Title:`, `Statement:`, `Approach:`, `Learning:`, `Mistakes:`, `Code:`, etc.). See [`template.txt`](template.txt) for a complete example.
+Files use a simple key–section format (`Title:`, `Statement:`, `Approach:`, `Code:`, etc.). See [`template.txt`](template.txt) for a complete example.
 
 External edits to `.txt` files are supported — refresh the browser to load changes made outside the app.
 

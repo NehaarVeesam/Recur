@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, DP
 Platform: Leetcode-918
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a circular integer array nums of length n, return the maximum possible sum of a non-empty subarray of nums.
@@ -31,17 +30,6 @@ The wrapped subarray sum is: total_sum - minimum_subarray_sum
 6. Return the maximum of:
 Normal maximum subarray sum.
 Wrapped maximum subarray sum (when valid).
-
-Learning:
-1. Don't simulate when the constraints don't allow it
-2. Reframe the problem instead of forcing the simulation
-3. Think in terms of what to keep vs. what to remove
-4. Sometimes solving the complementary problem is easier.
-
-When a brute-force solution tries every starting point, ask whether there is a property that lets me process each index exactly once instead.
-
-Mistakes:
-
 
 Code:
 # Kadane's Approach

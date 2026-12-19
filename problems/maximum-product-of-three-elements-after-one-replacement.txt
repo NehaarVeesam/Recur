@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Arraym, Math, Greedy, Sorting
 Platform: LeetCode-3732
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array `nums`.
@@ -22,12 +21,6 @@ The ultimate goal is to find out the 2 maximum elements
 - Using abs will get 2 maximum elements even in negative too 
 Just track max1 and max2 
 and return the answer
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Greedy

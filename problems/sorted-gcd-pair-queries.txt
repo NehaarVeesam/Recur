@@ -4,7 +4,6 @@ Difficulty: Hard
 Tags: Array, Hash Map, Math, Binary Search, Prefix Sum, Counting, Principle
 Platform: Leetcode-3312
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array nums of length n and an integer array queries.
@@ -230,54 +229,6 @@ where:
 * `n` = number of elements
 * `q` = number of queries
 * `maxValue` = maximum element in `nums`
-
-Learning:
-1. Learn to Change the Perspective
-The biggest lesson from this problem is:
-Don't always solve the problem the way it is asked.
-Many hard problems become easier once you reverse your perspective.
-
-2. Replace Simulation with Counting
-Whenever the number of combinations is huge, ask:
-Can I count instead of generate?
-Can I group similar elements together?
-
-3. Instead of repeatedly scanning the input, store the occurrence of each value.
-
-4. Instead of checking every element for divisibility,
-iterate through the multiples of each divisor.
-This is the same idea used in the Sieve of Eratosthenes.
-
-Whenever you see:
-
-divisibility
-factors
-multiples
-gcd
-lcm
-
-think about iterating over multiples instead of scanning the array.
-
-5. Inclusion–Exclusion Removes Overcounting
-General idea:
-Answer = Everything that qualifies − Things that actually belong elsewhere
-
-6. Compress Large Data Using Frequencies
-
-7. Prefix Sum Represents Ranges
-Prefix sums are not just for range sums—they can represent cumulative distributions
-
-8. Binary Search on Prefix Arrays
-Once the prefix sums define ranges, binary search quickly identifies which bucket contains a query index.
-
-One additional habit that this problem reinforces is recognizing constraints as hints. When you see something like n = 10^5, it's a signal that an O(n²) approach won't work. Instead of trying to optimize the brute force, ask:
-
-Is there a way to count instead of enumerate?
-Can I precompute useful information?
-Can I answer many queries from one preprocessing step?
-
-Mistakes:
-1. Didn't identify the O(n^2) TC while calculating for every pair present in array which leads to TLE
 
 Code:
 # Inclusion - Exclusion Principle + Prefix Sum + Binary Search

@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array
 Platform: LeetCode-228
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **sorted unique** integer array `nums`.
@@ -27,12 +26,6 @@ So for the interval we need start and end
 
 - Maintain a start
 - inorder to identify whether a single range is present then , compare start with the prev if both are same then we can say interval of 1, accordingly handle
-
-Learning:
-
-
-Mistakes:
-- Missed empty list case
 
 Code:
 # Simulate

@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Backtracking, Sorting
 Platform: LeetCode-47
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a collection of numbers, `nums`, that might contain duplicates, return *all possible unique permutations **in any order**.*
@@ -21,12 +20,6 @@ The handling could be the previous one was not selected
 So now we check with prev element so
 - i>0 and nums[j] == nums[j-1] and selected[j-1]=-1 -> we continue 
 Rest same
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

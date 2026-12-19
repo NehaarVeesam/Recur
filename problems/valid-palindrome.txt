@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Two Pointers, String
 Platform: Leetcode-125
 Favorite: false
-Status: Need Revision
 
 Statement:
 A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
@@ -23,15 +22,6 @@ Space Complexity: O(1)
 Instead of building a new string 
 With the same conditions check over the string 
 Iterate with two pointers and simultaneously check 
-
-Learning:
-1. Alphanumeric inbuilt check function
-- s[i].isalnum()
-
-2. Whenever Palindrome or that requires left and right to be checked , try fitting two pointer approach
-
-Mistakes:
-1. Didnt check the lower condition 
 
 Code:
 # Two Pointer Approach

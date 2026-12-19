@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Sorting, Counting, Binary Search
 Platform: LeetCode-2089
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **0-indexed** integer array `nums` and a target element `target`.
@@ -28,12 +27,6 @@ So counter1 is basically the starting number of that range
 counter2 is total number of target values
 
 return indices from [counter1, counter1+counter2]
-
-Learning:
-Sometimes simple counters are enough
-
-Mistakes:
-
 
 Code:
 # Counting 

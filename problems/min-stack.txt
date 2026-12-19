@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Stack, Design
 Platform: LeetCode-155
 Favorite: false
-Status: Need Revision
 
 Statement:
 Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.
@@ -39,13 +38,6 @@ stack 1 - [9,10,6]
 stack 2 - [9,9,6]
 
 we are just storing at each level so that corresponding to the top element we are storing the minimum value at top to retrieve in O(1) TC
-
-
-Learning:
-1. Whenever there's no way in achieving TC , take additional data structures
-2. Class Level Design problems
-
-Mistakes:
 
 
 Code:

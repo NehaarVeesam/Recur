@@ -3,6 +3,7 @@ export interface Approach {
   timeComplexity?: string;
   spaceComplexity?: string;
   content: string;
+  code?: string;
 }
 
 export interface Problem {
@@ -14,15 +15,13 @@ export interface Problem {
   tags: string[];
   statement?: string;
   approaches: Approach[];
-  learning: string;
-  mistakes: string;
   code: string;
   platform?: string;
   favorite?: boolean;
-  status: 'Need Revision' | 'Revised' | 'Mastered' | string;
-  lastRevised?: string;
   raw: string;
 }
+
+const APPROACH_CODE_HEADER = 'Approach Code:';
 
 // Escape body lines that would otherwise be parsed as section labels or approach metadata.
 function isReservedLine(line: string, inApproach: boolean): boolean {
@@ -48,11 +47,8 @@ export function parseProblem(filename: string, content: string): Problem {
     tags: [],
     statement: '',
     approaches: [],
-    learning: '',
-    mistakes: '',
     code: '',
     favorite: false,
-    status: 'Need Revision',
     raw: content,
   };
 
@@ -61,18 +57,26 @@ export function parseProblem(filename: string, content: string): Problem {
   let currentApproach: Approach | null = null;
 
   const storeSection = (section: string, lines: string[]) => {
-    const text = section === 'code'
-      ? lines.join('\n').trim()
-      : lines.map(line => (
-        line.startsWith('\\') && isReservedLine(line.replace(/^\\+/, ''), section === 'approach')
-          ? line.slice(1)
-          : line
-      )).join('\n').replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, '');
-    if (section === 'statement') problem.statement = text;
-    else if (section === 'approach' && currentApproach) currentApproach.content = text;
-    else if (section === 'learning') problem.learning = text;
-    else if (section === 'mistakes') problem.mistakes = text;
-    else if (section === 'code') problem.code = text;
+    if (section === 'code') {
+      problem.code = lines.join('\n').trim();
+      return;
+    }
+
+    // Drop the separator after approach code while retaining its indentation and blank lines.
+    const body = section === 'approach-code' && lines.at(-1) === '' ? lines.slice(0, -1) : lines;
+    const text = body.map(line => (
+      line.startsWith('\\') && isReservedLine(line.replace(/^\\+/, ''), section === 'approach')
+        ? line.slice(1)
+        : line
+    )).join('\n');
+    if (section === 'approach-code' && currentApproach) {
+      currentApproach.code = text;
+      return;
+    }
+
+    const trimmed = text.replace(/^(?:[ \t]*\n)+|(?:\n[ \t]*)+$/g, '');
+    if (section === 'statement') problem.statement = trimmed;
+    else if (section === 'approach' && currentApproach) currentApproach.content = trimmed;
   };
 
   for (let i = 0; i < lines.length; i++) {
@@ -83,6 +87,11 @@ export function parseProblem(filename: string, content: string): Problem {
       currentSection = 'statement';
       sectionContent = [];
       continue;
+    } else if (currentSection === 'approach' && line === APPROACH_CODE_HEADER) {
+      storeSection(currentSection, sectionContent);
+      currentSection = 'approach-code';
+      sectionContent = [];
+      continue;
     } else if (line.match(/^Approach/i)) {
       storeSection(currentSection, sectionContent);
       currentSection = 'approach';
@@ -91,14 +100,10 @@ export function parseProblem(filename: string, content: string): Problem {
       problem.approaches!.push(currentApproach);
       sectionContent = [];
       continue;
-    } else if (line.startsWith('Learning:')) {
+    } else if (/^(?:Learning|Mistakes):/.test(line)) {
+      // Recognize removed sections so older files still parse correctly.
       storeSection(currentSection, sectionContent);
-      currentSection = 'learning';
-      sectionContent = [];
-      continue;
-    } else if (line.startsWith('Mistakes:')) {
-      storeSection(currentSection, sectionContent);
-      currentSection = 'mistakes';
+      currentSection = 'ignored';
       sectionContent = [];
       continue;
     } else if (line.startsWith('Code:')) {
@@ -122,8 +127,6 @@ export function parseProblem(filename: string, content: string): Problem {
           case 'tags': problem.tags = value.split(',').map(t => t.trim()).filter(Boolean); break;
           case 'platform': problem.platform = value; break;
           case 'favorite': problem.favorite = value.toLowerCase() === 'true'; break;
-          case 'status': problem.status = value; break;
-          case 'last revised': problem.lastRevised = value; break;
         }
       }
     } else if (currentSection === 'approach' && currentApproach) {
@@ -136,7 +139,7 @@ export function parseProblem(filename: string, content: string): Problem {
       } else {
          sectionContent.push(line);
       }
-    } else {
+    } else if (currentSection !== 'ignored') {
       sectionContent.push(line);
     }
   }
@@ -155,8 +158,6 @@ export function generateProblemText(problem: Partial<Problem>): string {
   if (problem.tags && problem.tags.length > 0) text += `Tags: ${problem.tags.join(', ')}\n`;
   if (problem.platform) text += `Platform: ${problem.platform}\n`;
   if (problem.favorite !== undefined) text += `Favorite: ${String(problem.favorite)}\n`;
-  if (problem.status) text += `Status: ${problem.status}\n`;
-  if (problem.lastRevised) text += `Last Revised: ${problem.lastRevised}\n`;
   
   text += '\nStatement:\n';
   text += escapeSection(problem.statement) + '\n';
@@ -167,16 +168,13 @@ export function generateProblemText(problem: Partial<Problem>): string {
       if (app.timeComplexity) text += `Time Complexity: ${app.timeComplexity}\n`;
       if (app.spaceComplexity) text += `Space Complexity: ${app.spaceComplexity}\n`;
       text += escapeSection(app.content, true) + '\n';
+      if (app.code) {
+        text += '\n' + APPROACH_CODE_HEADER + '\n' + escapeSection(app.code) + '\n';
+      }
     });
   }
   
-  text += '\nLearning:\n';
-  text += escapeSection(problem.learning) + '\n\n';
-
-  text += 'Mistakes:\n';
-  text += escapeSection(problem.mistakes) + '\n\n';
-  
-  text += 'Code:\n';
+  text += '\nCode:\n';
   text += (problem.code || '') + '\n';
   
   return text;

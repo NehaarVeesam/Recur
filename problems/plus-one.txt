@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Math
 Platform: LeetCode-66
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **large integer** represented as an integer array `digits`, where each `digits[i]` is the `ith` digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading `0`'s.
@@ -40,12 +39,6 @@ Space Complexity: O(1)
 Complexity:
 -   TC: O(n) – At most n digits are visited.
 -   SC: O(1) – Constant auxiliary space, excluding the output array allocation in the all-9s case.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Carry Propagation

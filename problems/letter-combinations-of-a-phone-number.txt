@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: HashMap, String, Backtracking
 Platform: LeetCode-17
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a string containing digits from `2-9` inclusive, return all possible letter combinations that the number could represent. Return the answer in **any order**.
@@ -30,12 +29,6 @@ ex - 2-> [a,b,c] we iterate over each char
   - call function with next i+1, s+k
 
 at last return all answer
-
-
-Learning:
-
-
-Mistakes:
 
 
 Code:

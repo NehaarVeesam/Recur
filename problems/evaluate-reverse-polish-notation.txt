@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Math, Stack
 Platform: LeetCode-150
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an array of strings `tokens` that represents an arithmetic expression in a [Reverse Polish Notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation).
@@ -25,12 +24,6 @@ Time Complexity: O(n)
 Space Complexity: O(n)
 1. Iterate over given array and append to stack 
 2. Whenever there is an operand, do that operation over prev 2 elements inserted
-
-
-Learning:
-
-
-Mistakes:
 
 
 Code:

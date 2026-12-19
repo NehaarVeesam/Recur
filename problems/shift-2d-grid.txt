@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Matrix, Simulation
 Platform: Leetcode-1260
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a 2D grid of size m x n and an integer k. You need to shift the grid k times.
@@ -22,12 +21,6 @@ Space Complexity: O(mn)
 1. Flatten the matrix into single array 
 2. Rotate it by k times 
 3. Reconstruct the array and return
-
-Learning:
-1. Instead of for loop can be better by using temp = left_half + right_half
-
-Mistakes:
-
 
 Code:
 # Simulation

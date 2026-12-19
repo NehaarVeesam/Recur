@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Math, Sorting
 Platform: Leetcode-3536
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a positive integer n.
@@ -16,12 +15,6 @@ Time Complexity: O(logn)
 Space Complexity: O(1)
 1. Sort the array
 2. Return the last 2 numbers
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

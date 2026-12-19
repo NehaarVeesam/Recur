@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Binary Search
 Platform: LeetCode-34
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of integers `nums` sorted in non-decreasing order, find the starting and ending position of a given `target` value.
@@ -27,12 +26,6 @@ Same binary search
 Last Occurrence 
 - if mid == target -> that could be the last, to extend move to right
   - so l = mid + 1
-
-Learning:
-- Store the answer and move accordingly to avoid confusion
-
-Mistakes:
-
 
 Code:
 # Binary Search

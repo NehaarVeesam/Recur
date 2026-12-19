@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: String, Two Pointers
 Platform: LeetCode-383
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two strings `s` and `t`, return `true` *if* `s` *is a **subsequence** of* `t`*, or* `false` *otherwise*.
@@ -22,12 +21,6 @@ Iterate until i < m and j < n
 Because order matters , so we need to get that i until we find it
 
 And at last if i is m which means every char is found return True
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

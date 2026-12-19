@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Sorting
 Platform: Leetcode-628
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums, find three numbers whose product is maximum and return the maximum product.
@@ -17,12 +16,6 @@ Space Complexity: O(1)
 - if positive -> last 3 numbers
 - if negative -> first 2 and last 1 
 3. return max of them 
-
-Learning:
-
-
-Mistakes:
-1. Considering negative numbers 
 
 Code:
 class Solution:

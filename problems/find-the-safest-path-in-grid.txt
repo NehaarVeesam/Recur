@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Binary Search, BFS, Matrix
 Platform: Leetcode - 2812
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a 0-indexed 2D matrix grid of size n x n, where (r, c) represents:
@@ -42,23 +41,6 @@ DFS -> O(mn)
 So total -> O(mnlog(m+n))
 
 Space Complexity -> O(mn)
-
-Learning:
-1. Multi-source BFS efficiently computes the shortest distance to the nearest source.
-2. Whenever we want to find the (minimum of Maximums) or (maximum of minimums) -> Binary Search 
-3. We start with all thieves initially and check for all 4 positions and get their distance value and update it with incrementing by 1 and push that position in the queue and close that case by marking it 1.
-4. Binary searching the answer itself [Monotonic Property Key]
-5. Binary Search l, mid , high 
--> If dfs(mid) works, then mid is a valid answer. Since the question asks for the maximum safeness factor, search the right half : low = mid +1
--> Otherwise, mid is invalid, so search the left half: high = mid -1
--> When the loop ends, low > high.
-high points to the largest valid safeness factor
-low points to the smallest invalid safeness factor
-
-Mistakes:
-1. didnt create a fresh visited matrix for dfs purpose 
-2. Confusion regarding low and high in binary search
-3. While in traversal of DFS didnt check the distance check
 
 Code:
 #  BFS + BS + DFS

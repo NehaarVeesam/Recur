@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String, Backtracking
 Platform: LeetCode-22
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given `n` pairs of parentheses, write a function to *generate all combinations of well-formed parentheses*.
@@ -28,12 +27,6 @@ Traditional recursion
   - so open_count - closed_count > 1 then append the closed bracket and call function
 
 As we know we are passing only valid conditions using base case we will get correct answers
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Backtracking

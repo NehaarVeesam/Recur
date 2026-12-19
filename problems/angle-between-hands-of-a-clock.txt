@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Math
 Platform: Leetcode - 1344
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two numbers, hour and minutes, return the smaller angle (in degrees) formed between the hour and the minute hand.
@@ -22,12 +21,6 @@ Therefore hour angle -> 30* (hour value) + 0.5 * (minute value)
 And minute angle -> 6*(minute value)
 
 Difference between hour and minute hand is | 30* (hour value) + 0.5 * (minute value) - 6*(minute value)|
-
-Learning:
-1. Maths concept of hour angle and minute angle
-
-Mistakes:
-While finding out the smallest angle , you need to check 360 degrees - also to get smallest value
 
 Code:
 class Solution:

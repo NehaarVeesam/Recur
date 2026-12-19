@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Sorting
 Platform: Leetcode-1464
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given the array of integers nums, you will choose two different indices i and j of that array. Return the maximum value of (nums[i]-1)*(nums[j]-1).
@@ -14,12 +13,6 @@ Time Complexity: O(logn)
 Space Complexity: O(1)
 1. Sort
 2. Return last 2
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

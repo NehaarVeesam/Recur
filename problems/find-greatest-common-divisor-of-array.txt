@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Math, Number Theory
 Platform: Leetcode-1979
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums, return the greatest common divisor of the smallest number and largest number in nums.
@@ -16,12 +15,6 @@ Time Complexity: O(logn)
 Space Complexity: O(1)
 1. Sort the array to find out min and max
 2. Find out the gcd of two numbers
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

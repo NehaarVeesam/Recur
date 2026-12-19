@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Two Pointers, String
 Platform: Leetcode-3884
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a string s of length n consisting of lowercase English letters.
@@ -17,12 +16,6 @@ Approach: Two Pointer Approach
 Time Complexity: O(n)
 Space Complexity: O(1)
 1. Iterate left and right from both ends and check them whether they are equal or not
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Two Pointer Approach

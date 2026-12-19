@@ -1,9 +1,9 @@
-import { Approach } from './parser';
+import { Approach, generateProblemText, parseProblem } from './parser';
 
 const STORAGE_KEY = 'recur:unsaved-draft';
 
-export type DraftTabId = 'overview' | 'approach' | 'learning' | 'mistakes' | 'code' | 'revision';
-export type DraftEditableTab = Exclude<DraftTabId, 'revision'>;
+export const PROBLEM_TABS = ['overview', 'approach', 'code'] as const;
+export type DraftTabId = typeof PROBLEM_TABS[number];
 
 export interface OverviewDraftData {
   title: string;
@@ -19,11 +19,9 @@ export interface StoredDraft {
   problemContent: string;
   createMode: boolean;
   activeTab: DraftTabId;
-  editingTab: DraftEditableTab | null;
+  editingTab: DraftTabId | null;
   overviewDraft: OverviewDraftData | null;
   approachesDraft: Approach[] | null;
-  learningDraft: string | null;
-  mistakesDraft: string | null;
   codeDraft: string | null;
   savedAt: number;
 }
@@ -34,7 +32,21 @@ export function loadStoredDraft(): StoredDraft | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredDraft;
     if (!parsed?.problemFilename) return null;
-    return parsed;
+    if (!('learningDraft' in parsed || 'mistakesDraft' in parsed)) return parsed;
+
+    const draft: StoredDraft = {
+      problemFilename: parsed.problemFilename,
+      problemContent: generateProblemText(parseProblem(parsed.problemFilename, parsed.problemContent)),
+      createMode: parsed.createMode,
+      activeTab: PROBLEM_TABS.includes(parsed.activeTab) ? parsed.activeTab : 'overview',
+      editingTab: parsed.editingTab && PROBLEM_TABS.includes(parsed.editingTab) ? parsed.editingTab : null,
+      overviewDraft: parsed.overviewDraft,
+      approachesDraft: parsed.approachesDraft,
+      codeDraft: parsed.codeDraft,
+      savedAt: parsed.savedAt,
+    };
+    saveStoredDraft(draft);
+    return draft;
   } catch {
     return null;
   }

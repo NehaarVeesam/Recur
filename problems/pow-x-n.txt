@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Math, Recursion
 Platform: LeetCode-50
 Favorite: false
-Status: Need Revision
 
 Statement:
 Implement [pow(x, n)](http://www.cplusplus.com/reference/valarray/pow/), which calculates `x` raised to the power `n` (i.e., `xn`).
@@ -28,12 +27,6 @@ and if m is odd we just do same and multiply with n
 
 To handle negative power
 we just calculate the same power positive and divide by 1 to get the same answer
-
-Learning:
-Understand binary exponentiation
-
-Mistakes:
-
 
 Code:
 # Binary Exponentiation

@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Two Pointers, Sorting
 Platform: Leetcode-75
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array nums with n objects colored red, white, or blue, sort them in-place so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
@@ -19,12 +18,6 @@ Approach: Counting Frequency of 0s, 1s, 2s
 Time Complexity: O(n)
 Space Complexity: O(1)
 Count number of 0s,1s,2s and based on their freq update accordinly
-
-Learning:
-1. Code Efficiency , if there is multiple common thing , try to close it out in loops instead of writing same code multiple times
-
-Mistakes:
-
 
 Code:
 # Count Freq

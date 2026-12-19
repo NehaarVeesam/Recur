@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, DP
 Platform: Leetcode-53
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums, find the subarray with the largest sum, and return its sum.
@@ -17,12 +16,6 @@ Space Complexity: O(1)
 Whenever sum is less than 0 , if we add further then no point in having the max sum 
 3. If sum < 0 -> Reset sum as 0 
 4. For each iteration save the maximum value
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Kadane's Algorithm

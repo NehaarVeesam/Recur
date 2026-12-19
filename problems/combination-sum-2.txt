@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Backtracking
 Platform: LeetCode-40
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a collection of candidate numbers (`candidates`) and a target number (`target`), find all unique combinations in `candidates` where the candidate numbers sum to `target`.
@@ -28,12 +27,6 @@ so to avoid this
 we had i = 0 
 j = 0 start with 1 complete
 j = 1 again 1 .. so to avoid j > i and nums[j] == nums[j-1] we just skip this loop 
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Backtracking

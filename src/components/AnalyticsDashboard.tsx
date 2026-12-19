@@ -1,24 +1,19 @@
 import React, { useMemo } from 'react';
 import { useData } from '../context/DataContext';
 import { cn } from '../utils/cn';
-import { DIFFICULTY_COLORS, STATUS_COLORS } from '../utils/themeColors';
+import { DIFFICULTY_COLORS } from '../utils/themeColors';
 
 export const AnalyticsDashboard: React.FC = () => {
   const { problems } = useData();
 
   const stats = useMemo(() => {
     let easy = 0, medium = 0, hard = 0;
-    let needRev = 0, revised = 0, mastered = 0;
     const tagsCount: Record<string, number> = {};
 
     problems.forEach(p => {
       if (p.difficulty === 'Easy') easy++;
       if (p.difficulty === 'Medium') medium++;
       if (p.difficulty === 'Hard') hard++;
-
-      if (p.status === 'Need Revision') needRev++;
-      if (p.status === 'Revised') revised++;
-      if (p.status === 'Mastered') mastered++;
 
       p.tags.forEach(t => {
         tagsCount[t] = (tagsCount[t] || 0) + 1;
@@ -29,7 +24,7 @@ export const AnalyticsDashboard: React.FC = () => {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8);
 
-    return { total: problems.length, easy, medium, hard, needRev, revised, mastered, topTags };
+    return { total: problems.length, easy, medium, hard, topTags };
   }, [problems]);
 
   return (
@@ -58,56 +53,21 @@ export const AnalyticsDashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white/5 border border-white/5 rounded-xl p-6">
-          <h3 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-widest">Revision Status</h3>
-          <div className="space-y-4">
-            <div>
-              <div className="flex justify-between text-sm mb-1">
-                <span className="text-slate-400">Mastered</span>
-                <span className={cn('font-mono', STATUS_COLORS.Mastered.text)}>{stats.mastered}</span>
-              </div>
-              <div className="h-1.5 w-full bg-black/50 rounded-full overflow-hidden">
-                <div className={cn('h-full', STATUS_COLORS.Mastered.bar)} style={{ width: `${stats.total ? (stats.mastered/stats.total)*100 : 0}%`}}></div>
-              </div>
-            </div>
-            <div>
-              <div className="flex justify-between text-sm mb-1">
-                <span className="text-slate-400">Revised</span>
-                <span className={cn('font-mono', STATUS_COLORS.Revised.text)}>{stats.revised}</span>
-              </div>
-              <div className="h-1.5 w-full bg-black/50 rounded-full overflow-hidden">
-                <div className={cn('h-full', STATUS_COLORS.Revised.bar)} style={{ width: `${stats.total ? (stats.revised/stats.total)*100 : 0}%`}}></div>
-              </div>
-            </div>
-            <div>
-              <div className="flex justify-between text-sm mb-1">
-                <span className="text-slate-400">Need Revision</span>
-                <span className={cn('font-mono', STATUS_COLORS['Need Revision'].text)}>{stats.needRev}</span>
-              </div>
-              <div className="h-1.5 w-full bg-black/50 rounded-full overflow-hidden">
-                <div className={cn('h-full', STATUS_COLORS['Need Revision'].bar)} style={{ width: `${stats.total ? (stats.needRev/stats.total)*100 : 0}%`}}></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white/5 border border-white/5 rounded-xl p-6">
-          <h3 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-widest">Top Practiced Topics</h3>
-          <div className="space-y-3">
-             {stats.topTags.map(([tag, count]) => (
-               <div key={tag} className="flex items-center justify-between">
-                 <span className="text-sm text-slate-400">{tag}</span>
-                 <div className="flex items-center gap-2">
-                   <div className="h-1.5 w-32 bg-black/50 rounded-full">
-                     <div className="h-full bg-slate-500 rounded-full" style={{ width: `${(count/stats.topTags[0][1])*100}%`}}></div>
-                   </div>
-                   <span className="text-xs text-slate-500 font-mono w-4 text-right">{count}</span>
+      <div className="bg-white/5 border border-white/5 rounded-xl p-6">
+        <h3 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-widest">Top Practiced Topics</h3>
+        <div className="space-y-3">
+           {stats.topTags.map(([tag, count]) => (
+             <div key={tag} className="flex items-center justify-between">
+               <span className="text-sm text-slate-400">{tag}</span>
+               <div className="flex items-center gap-2">
+                 <div className="h-1.5 w-32 bg-black/50 rounded-full">
+                   <div className="h-full bg-slate-500 rounded-full" style={{ width: `${(count/stats.topTags[0][1])*100}%`}}></div>
                  </div>
+                 <span className="text-xs text-slate-500 font-mono w-4 text-right">{count}</span>
                </div>
-             ))}
-             {stats.topTags.length === 0 && <p className="text-xs text-slate-600 italic">No topics logged yet</p>}
-          </div>
+             </div>
+           ))}
+           {stats.topTags.length === 0 && <p className="text-xs text-slate-600 italic">No topics logged yet</p>}
         </div>
       </div>
     </div>

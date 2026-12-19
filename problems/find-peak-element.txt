@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Binary Search
 Platform: LeetCode-162
 Favorite: false
-Status: Need Revision
 
 Statement:
 A peak element is an element that is strictly greater than its neighbors.
@@ -28,16 +27,6 @@ Start binary search
 -   Decreasing slope → move left.   
 -   Peak → return.
 -   Valley → move right / left
-
-Learning:
-Sometimes all cases passes even then check boundary cases
-There are a few possibilities:
--   Your tested inputs happened to find a peak before reaching a stuck state.
--   The problematic branch wasn't triggered in your test cases.
--   Some inputs might cause an infinite loop, even though many others work.
-
-Mistakes:
-
 
 Code:
 # Binary Search

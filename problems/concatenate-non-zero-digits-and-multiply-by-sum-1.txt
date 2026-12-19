@@ -4,8 +4,6 @@ Difficulty: Easy
 Tags: Math
 Platform: Leetcode - 3754
 Favorite: false
-Status: Revised
-Last Revised: 2026-07-09
 
 Statement:
 You are given an integer n.
@@ -23,12 +21,6 @@ Space Complexity: O(n)
 
 Time Complexity -> O(d) [Iterating over number of digitis]
 Space Complexity -> O(d) [Constructing max number of digits]
-
-Learning:
-1. Instead of trying to convert to string and later to integer ... too much complicated ..
-
-Mistakes:
-1. Forgot to include base case where n = 0.
 
 Code:
 # Traversing from left to right

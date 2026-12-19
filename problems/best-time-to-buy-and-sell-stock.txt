@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Greedy, DP
 Platform: LeetCode-121
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an array prices where prices[i] is the price of a given stock on the ith day.
@@ -20,12 +19,6 @@ Initialize candidate with first element
 Iterate over the loop 
 - calculate what is the profit and update answer
 - if current element is less than candidate it means we will definitely have more difference going forward so update candidate
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Greedy Approach

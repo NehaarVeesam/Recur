@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Greedy, Sorting
 Platform: Leetcode-1846
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an array of positive integers arr. Perform some operations (possibly none) on arr so that it satisfies these conditions:
@@ -29,14 +28,6 @@ Space Complexity: O(1)
 Time Complexity -> O(n log n)
 1. Sort the array -> O(n log n)
 2. Iteration over the array -> O(n)
-
-Learning:
-1. Sort function -> arr.sort()
-2. Even though question consists of performing some operations, solved using simple sorting.
-
-Mistakes:
-1. Missed out edge case - where first element of array must be 1
-2. Missed out a basic condition where elements shouldn't be increased - only should be decreased.
 
 Code:
 #  Greedy Approach

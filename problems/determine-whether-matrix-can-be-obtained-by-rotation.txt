@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Matrix
 Platform: LeetCode-1886
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two n x n binary matrices mat and target, return true if it is possible to make mat equal to target by rotating mat in 90-degree increments, or false otherwise.
@@ -17,14 +16,6 @@ Space Complexity: O(1)
 - Reverse each row
 2. And max 3 rotations can be done as 4th rotation would be the same again
 3. Do the rotation inplace and check 3 times
-
-Learning:
-1. Bruteforce sometimes is the optimal or accepted solution
-2. we can directly compare matrices whether they are equal or not
-Python's list equality already compares nested lists element by element.
-
-Mistakes:
-1. Missed the edge case for 4th rotation that is both given matrice and target are same
 
 Code:
 # Brute force

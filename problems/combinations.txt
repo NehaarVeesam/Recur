@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Backtracking
 Platform: Leetcode-77
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two integers `n` and `k`, return *all possible combinations of* `k` *numbers chosen from the range* `[1, n]`.
@@ -28,12 +27,6 @@ Space Complexity:  O(k × C(n, k))
 -   **TC:** O(k × C(n, k)) with pruning; without pruning, as in your code, additional incomplete combinations are explored. More precisely, O(Σ C(n, r) + k × C(n, k)), where the sum runs from r = 0 to k.
 -   **SC:** O(k) — recursion stack and temporary combination, excluding output.
 -   **Output Space:** O(k × C(n, k)) — storing all valid combinations.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

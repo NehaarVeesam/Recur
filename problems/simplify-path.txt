@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String, Stack
 Platform: LeetCode-71
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an *absolute* path for a Unix-style file system, which always begins with a slash `'/'`. Your task is to transform this absolute path into its **simplified canonical path**.
@@ -60,21 +59,6 @@ Iterate over directories
 
 At last join them 
 "/" + "/".join(stack)
-
-Learning:
-1. If character level is complicated , check for word (string) level that eases up 
-2. "".join(list) -> joins all list elements with ""
-
-I would remember this one question whenever you solve a new problem:
-
-"Am I processing the input at the correct level of abstraction?"
-
-You initially tried to solve the problem at the character level. Once you moved to the directory level, the problem became much simpler.
-
-That is an important problem-solving skill that transfers to many DSA problems.
-
-Mistakes:
-1. Didnt handle edge cases better
 
 Code:
 # Simplified Stack Approach

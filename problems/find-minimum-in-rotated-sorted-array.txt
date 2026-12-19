@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Binary Search
 Platform: LeetCode-153
 Favorite: false
-Status: Need Revision
 
 Statement:
 Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0,1,2,4,5,6,7]` might become:
@@ -43,18 +42,6 @@ so return nums[l]
 
 or else if l == r at final 
 store that and return or , based on condition check and return
-
-Learning:
-## 1. Use `while l <= r` — Search for an exact target
-
-Use this when you want to find an element, and your search space contains both `l` and `r` (inclusive).
-
-## 2. Use `while l < r` — Converge to one answer
-
-Use this when you want to narrow the search space until only one candidate remains.
-
-Mistakes:
-
 
 Code:
 # Binary Search

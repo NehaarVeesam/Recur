@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Sliding Window, Prefix Sum, Binary Search
 Platform: Leetcode-209
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of positive integers nums and a positive integer target, return the minimal length of a subarray whose sum is greater than or equal to target. If there is no such subarray, return 0 instead.
@@ -19,12 +18,6 @@ Space Complexity: O(1)
 - Start shrinking the window 
 - [as we require minimum size window of >=] therefore we consider everytime the minimum of ans , i-start+1 -> basically the window size
 - return the ans accordingly
-
-Learning:
-
-
-Mistakes:
-1. Overlooked the condition where sum can be greater than equal to
 
 Code:
 # Sliding window approach

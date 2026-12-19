@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, DP
 Platform: LeetCode-213
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are **arranged in a circle.** That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and **it will automatically contact the police if two adjacent houses were broken into on the same night**.
@@ -45,16 +44,6 @@ Space Complexity: O(1)
 6.  Case 2: Don't pick the first house. Reset both variables to `0`.
 7.  Iterate backwards from `n-1` to `1` and calculate the maximum money.
 8.  Finally, return the maximum of both cases.
-
-Learning:
-## Common intuition
-The circular arrangement creates one restriction: we cannot rob both `nums[0]` and `nums[n-1]`.
-So, we break the problem into two independent cases:
-1.  Case 1 – Pick the first house: If we rob the first house, we cannot rob the last house. So consider houses from index `0` to `n-2`.
-2.  Case 2 – Don't Pick the first house: We can now consider houses from index `1` to `n-1`.
-
-Mistakes:
-
 
 Code:
 # Memoization

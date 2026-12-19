@@ -4,7 +4,6 @@ Difficulty: Hard
 Tags: Array, Binary Search
 Platform: LeetCode-154
 Favorite: false
-Status: Need Revision
 
 Statement:
 Suppose an array of length `n` sorted in ascending order is **rotated** between `1` and `n` times. For example, the array `nums = [0, 1, 4, 4, 5, 6, 7]` might become:
@@ -32,13 +31,6 @@ As we know trying to detect inflection point
   - We just cant do any comparison operation to check because l will always be equal to m or > m
   - So all we can do is reduce the search space
   - `r -= 1` is safe because `nums[r] == nums[mid]`, so `r` is redundant.
-
-Learning:
-Handling duplicates
-Reducing the search space is one of the option 
-
-Mistakes:
-
 
 Code:
 # Binary Search

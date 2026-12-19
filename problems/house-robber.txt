@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, DP
 Platform: LeetCode-198
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security systems connected and **it will automatically contact the police if two adjacent houses were broken into on the same night**.
@@ -46,12 +45,6 @@ Space Complexity: O(1)
 6.  Calculate No Pick using `next1`.
 7.  Update `next2` and `next1` for the next iteration.
 8.  Return `next1`, which eventually stores the answer for index `0`.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

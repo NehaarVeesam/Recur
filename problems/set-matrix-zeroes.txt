@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Matrix
 Platform: LeetCode-73
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an `m x n` integer matrix `matrix`, if an element is `0`, set its entire row and column to `0`'s.
@@ -31,12 +30,6 @@ Same for columns
 - Wherever 0 is present make all values in column as 0
 
 At last using first row and first column as boolean values - update that row and col
-
-Learning:
-How to effectively use present data
-
-Mistakes:
-
 
 Code:
 

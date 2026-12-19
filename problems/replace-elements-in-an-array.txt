@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Hash Map
 Platform: LeetCode-2295
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **0-indexed** array `nums` that consists of `n` **distinct** positive integers. Apply `m` operations to this array, where in the `ith` operation you replace the number `operations[i][0]` with `operations[i][1]`.
@@ -27,19 +26,6 @@ We need to use HashMap which retrieves in O(1)
 And then iterate over Operations
   - Do the operations and 
   - Pop the old ones
-
-Learning:
-Whenever you notice yourself repeatedly doing something like:
--   Searching for an element in an array.
--   Checking whether an element exists.
--   Finding the index of an element.
--   Counting occurrences of elements.
--   Checking whether two values are related.
-
-We use HashMap !!
-
-Mistakes:
-
 
 Code:
 # HashMap

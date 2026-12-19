@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Prefix Sum
 Platform: LeetCode-2256
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **0-indexed** integer array `nums` of length `n`.
@@ -31,14 +30,6 @@ Iterate over the array
   - Calculate the absolute difference and update answer accordingly
 
 
-
-Learning:
-Initially tried with using additional list (prefix sum and suffix sum)
-Later replaced with a single prefix_sum variable 
-
-Mistakes:
-Maintained seperately prefix sum and suffix sum as lists
-Didnt handle last case - where i == n-1
 
 Code:
 # Prefix sum

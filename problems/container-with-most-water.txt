@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Two Pointers, Greedy
 Platform: Leetcode-11
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
@@ -24,13 +23,6 @@ breadth is the minimum of both containers height (as water must be contained in 
 2. l = 0 , r= n-1 we iterate whenever left is less than or equal to 
 3. We calculate the area as (diff between indexes) * (min of height)
 4. To find out the maximum water we move forward from whichever end is less
-
-Learning:
-1. When a problem involves an array and asks you to optimize something involving two elements, consider placing one pointer at each end.
-2. This greedy choice is correct because moving the taller line cannot improve the answer while the shorter line remains the bottleneck.
-
-Mistakes:
-
 
 Code:
 # Two Pointer Approach

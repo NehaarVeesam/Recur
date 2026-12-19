@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Binary Search
 Platform: LeetCode-33
 Favorite: false
-Status: Need Revision
 
 Statement:
 There is an integer array `nums` sorted in ascending order (with **distinct** values).
@@ -76,12 +75,6 @@ The golden rule to remember:
 -   If the target is outside the sorted half, search the other half.
 
 
-
-Learning:
-1.  Identify the sorted half → check target range → eliminate one half → repeat.
-
-Mistakes:
-- not including <= for identifying mid element
 
 Code:
 # Binary Search

@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Math, Matrix
 Platform: LeetCode-48
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an n x n 2D matrix representing an image, rotate the image by 90 degrees (clockwise).
@@ -18,19 +17,6 @@ Space Complexity: O(1)
 2. Reverse each list 
 
 These are the two simpler operations done to achieve the final required transformation
-
-Learning:
-Whenever you encounter a transformation problem, ask yourself three questions:
-- What is the final state? Understand where every element should go.
-- What relationship changes? Does a row become a column? Does the order reverse? Do indices change?
-- Can I break the transformation into simpler operations? Try to find operations that are easier to implement independently.
-
-There are two ways to approach these problems:
-- Brute-force thinking: How do I move every element to its destination?
-- Transformation thinking: What sequence of simpler operations produces the desired destination?
-
-Mistakes:
-- While transposing , dont swap the elements twice
 
 Code:
 # Transformation

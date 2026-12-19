@@ -1,5 +1,5 @@
 import { Approach, Problem } from './parser';
-import { OverviewDraftData } from './draftStorage';
+import { DraftTabId, OverviewDraftData } from './draftStorage';
 
 export function confirmDiscard(
   message = 'You have unsaved changes. Discard them and leave?'
@@ -19,7 +19,8 @@ function approachesEqual(a: Approach[], b: Approach[]): boolean {
       item.title === other.title &&
       (item.timeComplexity || '') === (other.timeComplexity || '') &&
       (item.spaceComplexity || '') === (other.spaceComplexity || '') &&
-      item.content === other.content
+      item.content === other.content &&
+      (item.code ?? '') === (other.code ?? '')
     );
   });
 }
@@ -27,17 +28,16 @@ function approachesEqual(a: Approach[], b: Approach[]): boolean {
 export function hasCreateModeChanges(
   overview: OverviewDraftData | null,
   approaches: Approach[] | null,
-  learning: string | null,
-  mistakes: string | null,
   code: string | null
 ): boolean {
-  if (!overview || approaches === null || learning === null || mistakes === null || code === null) {
+  if (!overview || approaches === null || code === null) {
     return false;
   }
 
   const hasApproachContent = approaches.some(
     (a) =>
       a.content.trim() ||
+      a.code?.trim() ||
       a.timeComplexity?.trim() ||
       a.spaceComplexity?.trim() ||
       (a.title.trim() && a.title.trim() !== 'Approach 1')
@@ -48,20 +48,16 @@ export function hasCreateModeChanges(
     overview.statement.trim() ||
     overview.tagsInput.trim() ||
     overview.platform.trim() ||
-    learning.trim() ||
-    mistakes.trim() ||
     code.trim() ||
     hasApproachContent
   );
 }
 
 export function hasTabEditChanges(
-  tab: 'overview' | 'approach' | 'learning' | 'mistakes' | 'code',
+  tab: DraftTabId,
   problem: Problem,
   overview: OverviewDraftData | null,
   approaches: Approach[] | null,
-  learning: string | null,
-  mistakes: string | null,
   code: string | null
 ): boolean {
   switch (tab) {
@@ -78,10 +74,6 @@ export function hasTabEditChanges(
     case 'approach':
       if (!approaches) return false;
       return !approachesEqual(approaches, problem.approaches);
-    case 'learning':
-      return learning !== null && learning !== (problem.learning || '');
-    case 'mistakes':
-      return mistakes !== null && mistakes !== (problem.mistakes || '');
     case 'code':
       return code !== null && code !== (problem.code || '');
     default:
@@ -91,12 +83,10 @@ export function hasTabEditChanges(
 
 export function hasUnsavedWork(params: {
   createMode: boolean;
-  editingTab: 'overview' | 'approach' | 'learning' | 'mistakes' | 'code' | null;
+  editingTab: DraftTabId | null;
   problem: Problem;
   overviewDraft: OverviewDraftData | null;
   approachesDraft: Approach[] | null;
-  learningDraft: string | null;
-  mistakesDraft: string | null;
   codeDraft: string | null;
 }): boolean {
   const {
@@ -105,8 +95,6 @@ export function hasUnsavedWork(params: {
     problem,
     overviewDraft,
     approachesDraft,
-    learningDraft,
-    mistakesDraft,
     codeDraft,
   } = params;
 
@@ -114,8 +102,6 @@ export function hasUnsavedWork(params: {
     return hasCreateModeChanges(
       overviewDraft,
       approachesDraft,
-      learningDraft,
-      mistakesDraft,
       codeDraft
     );
   }
@@ -127,8 +113,6 @@ export function hasUnsavedWork(params: {
     problem,
     overviewDraft,
     approachesDraft,
-    learningDraft,
-    mistakesDraft,
     codeDraft
   );
 }

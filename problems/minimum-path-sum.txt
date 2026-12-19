@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Matrix, DP
 Platform: LeetCode-64
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
@@ -25,6 +24,38 @@ Space Complexity: O(m+n)
 -   **TC:** O(2^(m+n)) — two recursive choices at each level (upper bound).
 -   **SC:** O(m+n) — maximum recursion stack depth.
 
+Approach Code:
+class Solution:
+    def uniquePathsWithObstacles(self, grid: list[list[int]]) -> int:
+        m = len(grid)
+        n = len(grid[0])
+
+        if grid[m-1][n-1] == 1:
+            return 0
+            
+        # Memoization + Recursion
+        dp = [[-1]*n for i in range(m)]
+        def func(i,j):
+            if i == m-1 and j == n-1:
+                return 1
+            
+            if i >= m or j >= n:
+                return 0
+            if grid[i][j] == 1:
+                return 0
+            
+            if dp[i][j] != -1:
+                return dp[i][j]
+
+            down = func(i+1,j)
+            right = func(i,j+1)
+
+            dp[i][j] = down + right
+            return dp[i][j]
+        
+        return func(0,0)
+
+
 Approach: Memoization
 Time Complexity: O(m × n)
 Space Complexity: O(m × n) + O(m+n)
@@ -38,7 +69,7 @@ Space Complexity: O(m × n) + O(m+n)
 -   **SC:** O(m × n) + O(m+n) — DP array + recursion stack.
 
 Approach: Tabulation
-Time Complexity: O(m × n) 
+Time Complexity: O(m × n)
 Space Complexity: O(m × n)
 -   Translate `func(i, j)` into `dp[i][j]`, representing the minimum path sum from the current cell to the destination.
 -   Convert the recursive base case by initializing the destination's DP value with its corresponding grid value.
@@ -50,12 +81,6 @@ Space Complexity: O(m × n)
 **Complexities:**
 -   **TC:** O(m × n) — every cell is computed once with constant-time operations.
 -   **SC:** O(m × n) — 2D DP array without a recursion stack.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

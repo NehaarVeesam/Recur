@@ -1,28 +1,23 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Approach } from '../utils/parser';
+import { Approach, generateProblemText } from '../utils/parser';
 import { useData } from '../context/DataContext';
 import {
-  ArrowLeftIcon, ClockIcon, CalendarIcon, TagIcon, StarIcon, LayoutIcon, CodeIcon,
-  BookOpenIcon, AlertTriangleIcon, Edit3Icon, Trash2Icon, Maximize2Icon, CopyIcon,
-  SaveIcon, XIcon, PlusIcon, Wand2Icon,
+  ArrowLeftIcon, CalendarIcon, TagIcon, StarIcon, LayoutIcon,
+  Edit3Icon, Trash2Icon,
+  SaveIcon, XIcon, PlusIcon,
 } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { SidebarToggle } from './SidebarToggle';
 import { Markdown } from './Markdown';
 import { MarkdownTextarea } from './MarkdownTextarea';
 import { titleToFilename, isDraftFilename } from '../utils/filename';
-import { saveStoredDraft, loadStoredDraft, clearStoredDraft } from '../utils/draftStorage';
+import { PROBLEM_TABS, DraftTabId, saveStoredDraft, loadStoredDraft, clearStoredDraft } from '../utils/draftStorage';
 import { hasUnsavedWork, confirmDiscard } from '../utils/unsavedChanges';
-import { getDifficultyBadgeClass, getStatusButtonClass, getStatusTextClass, STATUS_COLORS } from '../utils/themeColors';
-import { useIsMobile } from '../hooks/useIsMobile';
+import { getDifficultyBadgeClass } from '../utils/themeColors';
 import { isTypingTarget } from '../hooks/useIsTypingTarget';
-import { CODE_LANGUAGE, PYTHON_EDITOR_OPTIONS } from '../utils/codeEditor';
 import { authHeaders } from '../utils/authStorage';
-import Editor from '@monaco-editor/react';
+import { PythonCodeBlock } from './PythonCodeBlock';
 import toast from 'react-hot-toast';
-
-type TabId = 'overview' | 'approach' | 'learning' | 'mistakes' | 'code' | 'revision';
-type EditableTab = Exclude<TabId, 'revision'>;
 
 interface OverviewDraft {
   title: string;
@@ -37,8 +32,6 @@ const inputClass =
   'w-full bg-[#010101] border border-white/10 text-sm text-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50';
 const textareaClass =
   'w-full bg-[#010101] border border-white/10 text-sm font-mono text-slate-300 rounded-lg p-3 min-h-[160px] resize-y focus:outline-none focus:border-indigo-500/50 leading-relaxed';
-
-const TAB_ORDER: TabId[] = ['overview', 'approach', 'learning', 'mistakes', 'code', 'revision'];
 
 const TabEditBar: React.FC<{
   isEditing: boolean;
@@ -86,23 +79,18 @@ export const ProblemDetailView: React.FC = () => {
     registerLeaveConfirm,
     isSidebarOpen,
   } = useData();
-  const isMobile = useIsMobile();
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
-  const [editingTab, setEditingTab] = useState<EditableTab | null>(null);
-  const [isFullscreenCode, setIsFullscreenCode] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [activeTab, setActiveTab] = useState<DraftTabId>('overview');
+  const [editingTab, setEditingTab] = useState<DraftTabId | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [overviewDraft, setOverviewDraft] = useState<OverviewDraft | null>(null);
   const [approachesDraft, setApproachesDraft] = useState<Approach[] | null>(null);
-  const [learningDraft, setLearningDraft] = useState<string | null>(null);
-  const [mistakesDraft, setMistakesDraft] = useState<string | null>(null);
   const [codeDraft, setCodeDraft] = useState<string | null>(null);
-  const [formatting, setFormatting] = useState(false);
+  const [formattingBlock, setFormattingBlock] = useState<string | null>(null);
   const draftHydratedRef = useRef(false);
   const keyHandlersRef = useRef({
     onSave: () => {},
-    onTab: (_tab: TabId) => {},
+    onTab: (_tab: DraftTabId) => {},
   });
 
   const getUnsavedState = useCallback(() => {
@@ -113,8 +101,6 @@ export const ProblemDetailView: React.FC = () => {
       problem: selectedProblemInfo,
       overviewDraft,
       approachesDraft,
-      learningDraft,
-      mistakesDraft,
       codeDraft,
     });
   }, [
@@ -123,8 +109,6 @@ export const ProblemDetailView: React.FC = () => {
     editingTab,
     overviewDraft,
     approachesDraft,
-    learningDraft,
-    mistakesDraft,
     codeDraft,
   ]);
 
@@ -140,8 +124,6 @@ export const ProblemDetailView: React.FC = () => {
       draftHydratedRef.current = true;
       setOverviewDraft(stored.overviewDraft);
       setApproachesDraft(stored.approachesDraft);
-      setLearningDraft(stored.learningDraft);
-      setMistakesDraft(stored.mistakesDraft);
       setCodeDraft(stored.codeDraft);
       setActiveTab(stored.activeTab);
       setEditingTab(stored.editingTab);
@@ -159,8 +141,6 @@ export const ProblemDetailView: React.FC = () => {
         date: selectedProblemInfo.date || new Date().toISOString().split('T')[0],
       });
       setApproachesDraft([{ title: 'Approach 1', timeComplexity: '', spaceComplexity: '', content: '' }]);
-      setLearningDraft('');
-      setMistakesDraft('');
       setCodeDraft('');
       setActiveTab('overview');
     }
@@ -171,8 +151,6 @@ export const ProblemDetailView: React.FC = () => {
     setEditingTab(null);
     setOverviewDraft(null);
     setApproachesDraft(null);
-    setLearningDraft(null);
-    setMistakesDraft(null);
     setCodeDraft(null);
   }, [activeTab, selectedProblemInfo?.filename, createModeFilename]);
 
@@ -187,14 +165,12 @@ export const ProblemDetailView: React.FC = () => {
     const timeout = window.setTimeout(() => {
       saveStoredDraft({
         problemFilename: selectedProblemInfo.filename,
-        problemContent: selectedProblemInfo.raw,
+        problemContent: generateProblemText(selectedProblemInfo),
         createMode: inCreateMode,
         activeTab,
         editingTab,
         overviewDraft,
         approachesDraft,
-        learningDraft,
-        mistakesDraft,
         codeDraft,
         savedAt: Date.now(),
       });
@@ -208,8 +184,6 @@ export const ProblemDetailView: React.FC = () => {
     editingTab,
     overviewDraft,
     approachesDraft,
-    learningDraft,
-    mistakesDraft,
     codeDraft,
   ]);
 
@@ -243,9 +217,9 @@ export const ProblemDetailView: React.FC = () => {
 
       if (e.altKey && !e.metaKey && !e.ctrlKey) {
         const idx = parseInt(e.key, 10);
-        if (idx >= 1 && idx <= TAB_ORDER.length) {
+        if (idx >= 1 && idx <= PROBLEM_TABS.length) {
           e.preventDefault();
-          keyHandlersRef.current.onTab(TAB_ORDER[idx - 1]);
+          keyHandlersRef.current.onTab(PROBLEM_TABS[idx - 1]);
         }
       }
     };
@@ -263,8 +237,6 @@ export const ProblemDetailView: React.FC = () => {
     setEditingTab(null);
     setOverviewDraft(null);
     setApproachesDraft(null);
-    setLearningDraft(null);
-    setMistakesDraft(null);
     setCodeDraft(null);
     clearStoredDraft();
   };
@@ -273,8 +245,6 @@ export const ProblemDetailView: React.FC = () => {
     setEditingTab(null);
     setOverviewDraft(null);
     setApproachesDraft(null);
-    setLearningDraft(null);
-    setMistakesDraft(null);
     setCodeDraft(null);
     clearStoredDraft();
   };
@@ -288,7 +258,7 @@ export const ProblemDetailView: React.FC = () => {
     discardEdit();
   };
 
-  const startEdit = (tab: EditableTab) => {
+  const startEdit = (tab: DraftTabId) => {
     setEditingTab(tab);
     switch (tab) {
       case 'overview':
@@ -308,12 +278,6 @@ export const ProblemDetailView: React.FC = () => {
             : [{ title: 'Approach 1', timeComplexity: '', spaceComplexity: '', content: '' }]
         );
         break;
-      case 'learning':
-        setLearningDraft(p.learning || '');
-        break;
-      case 'mistakes':
-        setMistakesDraft(p.mistakes || '');
-        break;
       case 'code':
         setCodeDraft(p.code || '');
         break;
@@ -325,8 +289,6 @@ export const ProblemDetailView: React.FC = () => {
       saving ||
       !overviewDraft ||
       approachesDraft === null ||
-      learningDraft === null ||
-      mistakesDraft === null ||
       codeDraft === null
     ) {
       return;
@@ -351,10 +313,8 @@ export const ProblemDetailView: React.FC = () => {
         platform: overviewDraft.platform || undefined,
         date: overviewDraft.date,
         approaches: approachesDraft.filter(
-          a => a.title.trim() || a.content.trim() || a.timeComplexity?.trim() || a.spaceComplexity?.trim()
+          a => a.title.trim() || a.content.trim() || a.timeComplexity?.trim() || a.spaceComplexity?.trim() || a.code?.trim()
         ),
-        learning: learningDraft,
-        mistakes: mistakesDraft,
         code: codeDraft,
       });
       exitCreateMode();
@@ -365,11 +325,10 @@ export const ProblemDetailView: React.FC = () => {
 
   const handleSaveTab = async () => {
     if (createMode) return;
-    const tabToSave = (createMode ? activeTab : editingTab) as EditableTab | 'revision' | null;
-    if (!tabToSave || tabToSave === 'revision' || saving) return;
+    if (!editingTab || saving) return;
     setSaving(true);
     try {
-      switch (tabToSave) {
+      switch (editingTab) {
         case 'overview':
           if (!overviewDraft) return;
           await saveProblem({
@@ -386,23 +345,15 @@ export const ProblemDetailView: React.FC = () => {
           if (!approachesDraft) return;
           await saveProblem({
             filename: p.filename,
-            approaches: approachesDraft.filter(a => a.title.trim() || a.content.trim()),
+            approaches: approachesDraft.filter(a => a.title.trim() || a.content.trim() || a.code?.trim()),
           });
-          break;
-        case 'learning':
-          if (learningDraft === null) return;
-          await saveProblem({ filename: p.filename, learning: learningDraft });
-          break;
-        case 'mistakes':
-          if (mistakesDraft === null) return;
-          await saveProblem({ filename: p.filename, mistakes: mistakesDraft });
           break;
         case 'code':
           if (codeDraft === null) return;
           await saveProblem({ filename: p.filename, code: codeDraft });
           break;
       }
-      if (!createMode) discardEdit();
+      discardEdit();
     } finally {
       setSaving(false);
     }
@@ -412,29 +363,19 @@ export const ProblemDetailView: React.FC = () => {
     await saveProblem({ filename: p.filename, favorite: !p.favorite });
   };
 
-  const handleStatusChange = async (status: string) => {
-    await saveProblem({ filename: p.filename, status });
-  };
-
   const handleDelete = async () => {
     if (confirm('Are you sure you want to delete this problem log?')) {
       await deleteProblem(p.filename);
     }
   };
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(p.code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleFormatCode = async () => {
-    const source = codeDraft ?? p.code;
-    if (!source.trim()) {
-      toast.error('Nothing to format');
-      return;
-    }
-    setFormatting(true);
+  const formatCode = async (
+    block: string,
+    source: string,
+    applyFormatted: (formatted: string) => void | Promise<unknown>
+  ) => {
+    if (formattingBlock || !source.trim()) return;
+    setFormattingBlock(block);
     try {
       const res = await fetch('/api/format-python', {
         method: 'POST',
@@ -451,29 +392,16 @@ export const ProblemDetailView: React.FC = () => {
         );
       }
       if (!data.formatted) throw new Error('No formatted output returned');
-      if ((createMode || editingTab === 'code') && codeDraft !== null) {
-        setCodeDraft(data.formatted);
-      } else {
-        await saveProblem({ filename: p.filename, code: data.formatted });
-      }
+      await applyFormatted(data.formatted);
       toast.success('Formatted with Black');
     } catch (e: any) {
       toast.error(e.message || 'Could not format Python code');
     } finally {
-      setFormatting(false);
+      setFormattingBlock(null);
     }
   };
 
-  const handleRevisionUpdate = async (status: string) => {
-    const today = new Date().toISOString().split('T')[0];
-    await saveProblem({
-      filename: p.filename,
-      status,
-      lastRevised: today,
-    });
-  };
-
-  const handleTabChange = (tab: TabId) => {
+  const handleTabChange = (tab: DraftTabId) => {
     if (!createMode && editingTab) {
       if (getUnsavedState() && !confirmDiscard('Discard unsaved changes on this tab?')) return;
       discardEdit();
@@ -490,8 +418,32 @@ export const ProblemDetailView: React.FC = () => {
   };
 
   const updateApproach = (idx: number, field: keyof Approach, value: string) => {
-    if (!approachesDraft) return;
-    setApproachesDraft(approachesDraft.map((a, i) => (i === idx ? { ...a, [field]: value } : a)));
+    setApproachesDraft(current => current?.map((approach, index) => (
+      index === idx && approach[field] !== value ? { ...approach, [field]: value } : approach
+    )) ?? null);
+  };
+
+  const renderApproachCode = (approach: Approach, index: number, editing: boolean) => {
+    const block = 'approach-' + index;
+    const value = approach.code ?? '';
+    return (
+      <PythonCodeBlock
+        compact
+        label={approach.title || 'Approach ' + (index + 1)}
+        value={value}
+        onChange={editing ? code => updateApproach(index, 'code', code) : undefined}
+        onFormat={() => formatCode(block, value, formatted => {
+          const withFormattedCode = (item: Approach) => item === approach ? { ...item, code: formatted } : item;
+          if (editing) {
+            setApproachesDraft(current => current?.map(withFormattedCode) ?? null);
+            return;
+          }
+          return saveProblem({ filename: p.filename, approaches: p.approaches.map(withFormattedCode) });
+        })}
+        formatting={formattingBlock === block}
+        formatDisabled={formattingBlock !== null}
+      />
+    );
   };
 
   const addApproach = () => {
@@ -507,7 +459,7 @@ export const ProblemDetailView: React.FC = () => {
   };
 
   const renderTabContent = () => {
-    const isEditing = (tab: EditableTab) => createMode || editingTab === tab;
+    const isEditing = (tab: DraftTabId) => createMode || editingTab === tab;
 
     switch (activeTab) {
       case 'overview':
@@ -571,29 +523,14 @@ export const ProblemDetailView: React.FC = () => {
                     <span className="text-slate-600 italic">No problem statement recorded yet.</span>
                   )}
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-white/5 border border-white/5 rounded-xl p-6">
-                    <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><TagIcon className="w-4 h-4"/> Tags & Topics</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {p.tags.length > 0 ? p.tags.map(tag => (
-                        <span key={tag} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-xs tracking-wide text-slate-300">{tag}</span>
-                      )) : <p className="text-sm text-slate-600">No tags assigned.</p>}
-                    </div>
-                    {p.platform && <p className="text-xs text-slate-500 mt-4">Platform: <span className="text-slate-400">{p.platform}</span></p>}
+                <div className="bg-white/5 border border-white/5 rounded-xl p-6">
+                  <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2"><TagIcon className="w-4 h-4"/> Tags & Topics</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {p.tags.length > 0 ? p.tags.map(tag => (
+                      <span key={tag} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-xs tracking-wide text-slate-300">{tag}</span>
+                    )) : <p className="text-sm text-slate-600">No tags assigned.</p>}
                   </div>
-                  <div className="bg-white/5 border border-white/5 rounded-xl p-6 flex flex-col justify-between">
-                    <p className="text-[10px] uppercase text-slate-500 font-bold mb-3">Revision Status</p>
-                    <select
-                      value={p.status || ''}
-                      onChange={e => handleStatusChange(e.target.value)}
-                      disabled={!!editingTab || createMode}
-                      className="w-full bg-[#010101] border border-white/10 text-sm text-slate-300 rounded p-2 focus:outline-none focus:border-indigo-500 disabled:opacity-50"
-                    >
-                      <option value="Need Revision">Need Revision</option>
-                      <option value="Revised">Revised</option>
-                      <option value="Mastered">Mastered</option>
-                    </select>
-                  </div>
+                  {p.platform && <p className="text-xs text-slate-500 mt-4">Platform: <span className="text-slate-400">{p.platform}</span></p>}
                 </div>
               </>
             )}
@@ -639,6 +576,7 @@ export const ProblemDetailView: React.FC = () => {
                     <label className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2 block">Explanation</label>
                     <MarkdownTextarea className={textareaClass} value={app.content} onChange={v => updateApproach(idx, 'content', v)} placeholder="Explain your approach here..." />
                   </div>
+                  {renderApproachCode(app, idx, true)}
                 </div>
               ))
             ) : p.approaches.length > 0 ? (
@@ -668,6 +606,9 @@ export const ProblemDetailView: React.FC = () => {
                   ) : (
                     <span className="text-slate-600 italic">No description provided.</span>
                   )}
+                  <div className="mt-4">
+                    {renderApproachCode(app, idx, false)}
+                  </div>
                 </div>
               ))
             ) : (
@@ -679,52 +620,6 @@ export const ProblemDetailView: React.FC = () => {
           </div>
         );
 
-      case 'learning':
-        return (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-            {!createMode && (
-              <TabEditBar isEditing={isEditing('learning')} createMode={createMode} onEdit={() => startEdit('learning')} onSave={handleSaveTab} onCancel={cancelEdit} />
-            )}
-            <div className="bg-white/5 border border-white/5 rounded-xl p-6 min-h-[400px]">
-              <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <BookOpenIcon className="w-4 h-4"/> Key Takeaways
-              </h4>
-              {isEditing('learning') && learningDraft !== null ? (
-                <MarkdownTextarea className={cn(textareaClass, 'min-h-[320px]')} value={learningDraft} onChange={setLearningDraft} placeholder="What did you learn from this problem?" />
-              ) : (
-                p.learning ? (
-                  <Markdown content={p.learning} />
-                ) : (
-                  <span className="text-slate-600 italic">No learning notes recorded yet.</span>
-                )
-              )}
-            </div>
-          </div>
-        );
-
-      case 'mistakes':
-        return (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-            {!createMode && (
-              <TabEditBar isEditing={isEditing('mistakes')} createMode={createMode} onEdit={() => startEdit('mistakes')} onSave={handleSaveTab} onCancel={cancelEdit} />
-            )}
-            <div className="bg-white/5 border border-white/5 rounded-xl p-6 min-h-[400px]">
-              <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                <AlertTriangleIcon className="w-4 h-4 text-orange-400"/> Mistakes Log
-              </h4>
-              {isEditing('mistakes') && mistakesDraft !== null ? (
-                <MarkdownTextarea className={cn(textareaClass, 'min-h-[320px]')} value={mistakesDraft} onChange={setMistakesDraft} placeholder="Wrong approaches, bugs, edge cases missed..." />
-              ) : (
-                p.mistakes ? (
-                  <Markdown content={p.mistakes} />
-                ) : (
-                  <span className="text-slate-600 italic">No mistakes logged yet.</span>
-                )
-              )}
-            </div>
-          </div>
-        );
-
       case 'code': {
         const codeEditing = isEditing('code');
         const codeValue = codeEditing && codeDraft !== null ? codeDraft : p.code;
@@ -733,116 +628,23 @@ export const ProblemDetailView: React.FC = () => {
             {!createMode && (
               <TabEditBar isEditing={codeEditing} createMode={createMode} onEdit={() => startEdit('code')} onSave={handleSaveTab} onCancel={cancelEdit} />
             )}
-            <div className={cn(
-              'bg-[#010101] border border-white/5 rounded-xl overflow-hidden flex flex-col',
-              isFullscreenCode
-                ? 'fixed z-50 shadow-2xl inset-2 sm:inset-4 safe-area-x safe-area-top safe-area-bottom'
-                : 'h-[min(60dvh,600px)] min-h-[280px]'
-            )}>
-              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-white/5 bg-white/5">
-                <div className="flex items-center gap-2 text-slate-400 min-w-0">
-                  <CodeIcon className="w-4 h-4 shrink-0" />
-                  <span className="text-xs sm:text-sm font-mono truncate">Python · {p.filename}{codeEditing ? ' (editing)' : ''}</span>
-                </div>
-                <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-                  <button
-                    onClick={handleFormatCode}
-                    disabled={formatting || (!codeEditing && !p.code.trim())}
-                    className="flex items-center gap-1.5 px-3 py-2 sm:px-2 sm:py-1.5 min-h-11 sm:min-h-0 text-xs text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded disabled:opacity-40 disabled:cursor-not-allowed"
-                    title="Format with Black (pip install black)"
-                  >
-                    <Wand2Icon className="w-3.5 h-3.5" />
-                    {formatting ? 'Formatting…' : 'Format'}
-                  </button>
-                  {!codeEditing && (
-                    <>
-                      <button onClick={handleCopyCode} className="p-1.5 text-slate-500 hover:text-white bg-white/5 hover:bg-white/10 rounded" title="Copy Code">
-                        {copied ? <span className="text-xs text-indigo-400 px-1">Copied!</span> : <CopyIcon className="w-4 h-4" />}
-                      </button>
-                      <button onClick={() => setIsFullscreenCode(!isFullscreenCode)} className="p-1.5 text-slate-500 hover:text-white bg-white/5 hover:bg-white/10 rounded" title="Toggle Fullscreen">
-                        <Maximize2Icon className="w-4 h-4" />
-                      </button>
-                    </>
-                  )}
-                </div>
-              </div>
-              <div className="flex-1 relative min-h-0">
-                {isMobile && codeEditing ? (
-                  <textarea
-                    className="w-full h-full min-h-[280px] bg-[#010101] text-slate-300 font-mono text-base leading-relaxed p-4 focus:outline-none resize-none"
-                    value={codeValue}
-                    onChange={(e) => setCodeDraft(e.target.value)}
-                    placeholder={'def solve():\n    pass'}
-                    spellCheck={false}
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                  />
-                ) : (
-                  <Editor
-                    height="100%"
-                    language={CODE_LANGUAGE}
-                    theme="vs-dark"
-                    value={codeValue}
-                    onChange={codeEditing ? val => setCodeDraft(val || '') : undefined}
-                    options={{
-                      ...PYTHON_EDITOR_OPTIONS,
-                      readOnly: !codeEditing,
-                    }}
-                  />
-                )}
-              </div>
-            </div>
+            <PythonCodeBlock
+              label={p.filename}
+              value={codeValue}
+              onChange={codeEditing ? setCodeDraft : undefined}
+              onFormat={() => formatCode('solution', codeValue, formatted => {
+                if (codeEditing) {
+                  setCodeDraft(current => current === codeValue ? formatted : current);
+                  return;
+                }
+                return saveProblem({ filename: p.filename, code: formatted });
+              })}
+              formatting={formattingBlock === 'solution'}
+              formatDisabled={formattingBlock !== null}
+            />
           </div>
         );
       }
-
-      case 'revision':
-        return (
-          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-            <div className="bg-white/5 border border-white/5 rounded-xl p-6">
-              <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
-                <ClockIcon className="w-4 h-4"/> Revision Tracker
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                <div className="bg-black/30 border border-white/5 rounded-lg p-4">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2">Current Status</p>
-                  <p className={cn('text-lg font-medium', getStatusTextClass(p.status))}>{p.status}</p>
-                </div>
-                <div className="bg-black/30 border border-white/5 rounded-lg p-4">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2">Last Revised</p>
-                  <p className="text-lg font-mono text-slate-300">{p.lastRevised || '—'}</p>
-                </div>
-                <div className="bg-black/30 border border-white/5 rounded-lg p-4">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-2">First Solved</p>
-                  <p className="text-lg font-mono text-slate-300">{p.date || '—'}</p>
-                </div>
-              </div>
-              <p className="text-sm text-slate-500 mb-4">
-                Use the buttons below after you revisit a problem. Problems marked <span className={STATUS_COLORS['Need Revision'].text}>Need Revision</span> appear in the sidebar <strong className="text-slate-400">Revision Queue</strong>.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={() => handleRevisionUpdate('Revised')}
-                  className={getStatusButtonClass('Revised')}
-                >
-                  Mark as Revised Today
-                </button>
-                <button
-                  onClick={() => handleRevisionUpdate('Mastered')}
-                  className={getStatusButtonClass('Mastered')}
-                >
-                  Mark as Mastered
-                </button>
-                <button
-                  onClick={() => handleRevisionUpdate('Need Revision')}
-                  className={getStatusButtonClass('Need Revision')}
-                >
-                  Back to Revision Queue
-                </button>
-              </div>
-            </div>
-          </div>
-        );
     }
   };
 
@@ -919,7 +721,7 @@ export const ProblemDetailView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-4 sm:gap-6 px-4 sm:px-6 md:px-8 overflow-x-auto no-scrollbar border-t border-white/5 pt-1">
-          {(['overview', 'approach', 'learning', 'mistakes', 'code', 'revision'] as const).map(tab => (
+          {PROBLEM_TABS.map(tab => (
             <button
               key={tab}
               onClick={() => handleTabChange(tab)}
@@ -928,7 +730,7 @@ export const ProblemDetailView: React.FC = () => {
                 activeTab === tab
                   ? 'border-indigo-400 text-indigo-400'
                   : 'border-transparent text-slate-500 hover:text-slate-300 hover:border-slate-700',
-                !createMode && editingTab && editingTab !== tab && tab !== 'revision' && 'opacity-50'
+                !createMode && editingTab && editingTab !== tab && 'opacity-50'
               )}
             >
               {tab}
@@ -938,7 +740,6 @@ export const ProblemDetailView: React.FC = () => {
       </div>
 
       <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 md:p-8 relative max-w-5xl w-full mx-auto">
-        {isFullscreenCode && <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" onClick={() => setIsFullscreenCode(false)} />}
         {renderTabContent()}
       </div>
     </div>

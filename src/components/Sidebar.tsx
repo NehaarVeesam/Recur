@@ -5,7 +5,6 @@ import {
   RepeatIcon,
   StarIcon, 
   ClockIcon, 
-  RotateCcwIcon, 
   HashIcon,
   BarChart2Icon,
   PlusIcon,
@@ -23,7 +22,6 @@ export const Sidebar: React.FC = () => {
     { id: 'all', label: 'All Problems', icon: FolderIcon },
     { id: 'favorites', label: 'Favorites', icon: StarIcon },
     { id: 'recent', label: 'Recent', icon: ClockIcon },
-    { id: 'revision', label: 'Revision Queue', icon: RotateCcwIcon },
     { id: 'tags', label: 'Tags Explorer', icon: HashIcon },
     { id: 'analytics', label: 'Analytics', icon: BarChart2Icon },
   ] as const;

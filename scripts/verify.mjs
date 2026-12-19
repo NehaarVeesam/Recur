@@ -25,7 +25,10 @@ Space Complexity: O(n)
 Use a hash map.
 
 Learning:
-Great problem.
+Legacy notes.
+
+Mistakes:
+Legacy mistakes.
 
 Code:
 function twoSum() {}
@@ -50,10 +53,9 @@ assert('parses title', parsed.title === 'Two Sum');
 assert('parses tags', parsed.tags.includes('Array') && parsed.tags.includes('HashMap'));
 assert('parses statement', parsed.statement?.includes('Given an array'));
 assert('parses approaches', parsed.approaches.length === 1 && parsed.approaches[0].timeComplexity === 'O(n)');
-assert('parses learning', parsed.learning?.includes('Great problem'));
+assert('ignores legacy notes between approach and code', parsed.approaches[0].content === 'Use a hash map.');
 assert('parses code', parsed.code?.includes('function twoSum'));
 assert('parses favorite', parsed.favorite === true);
-assert('parses status', parsed.status === 'Mastered');
 assert('stores raw', parsed.raw === sample);
 
 const windowsSample = sample.replaceAll('\n', '\r\n');
@@ -67,7 +69,7 @@ const regenerated = generateProblemText(parsed);
 const reparsed = parseProblem('two-sum.txt', regenerated);
 assert('round-trip title', reparsed.title === parsed.title);
 assert('round-trip approaches count', reparsed.approaches.length === parsed.approaches.length);
-assert('round-trip mistakes field exists', reparsed.mistakes === parsed.mistakes);
+assert('omits removed sections and revision metadata on save', !/^(?:Learning|Mistakes|Status|Last Revised):/m.test(regenerated));
 
 async function testApi(baseUrl) {
   console.log(`\nAPI tests (${baseUrl})`);
@@ -98,7 +100,7 @@ async function testApi(baseUrl) {
   assert('returns array', Array.isArray(problems));
 
   const testFile = `verify-test-${Date.now()}.txt`;
-  const testContent = `Title: Verify Test\nDate: 2026-06-23\nDifficulty: Easy\nTags: Test\nFavorite: false\nStatus: Need Revision\n\nStatement:\nTest.\n\nLearning:\n\n\nCode:\n`;
+  const testContent = `Title: Verify Test\nDate: 2026-06-23\nDifficulty: Easy\nTags: Test\nFavorite: false\n\nStatement:\nTest.\n\nCode:\n`;
   const createRes = await fetch(`${baseUrl}/api/problems/${testFile}`, {
     method: 'POST',
     headers: { ...headers, 'Content-Type': 'application/json' },

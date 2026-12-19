@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Two Pointers, Sorting
 Platform: Leetcode-88
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given two integer arrays nums1 and nums2, sorted in non-decreasing order, and two integers m and n, representing the number of elements in nums1 and nums2 respectively.
@@ -29,12 +28,6 @@ Instead of maintaining another array
 For this problem arr1 has already m+n elements scope
 So instead of trying out to get smaller elements and fill it from start
 Do the opposite try to find out greater element and store it in answer array and decrement it.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Space Optimized 

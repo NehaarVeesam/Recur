@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Backtracking
 Platform: LeetCode-90
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array `nums` that may contain duplicates, return *all possible* *(the power set)*.
@@ -13,12 +12,6 @@ The solution set **must not** contain duplicate subsets. Return the solution in 
 
 Approach: Backtracking
 Same as Combination Sum II
-
-
-Learning:
-
-
-Mistakes:
 
 
 Code:

@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Two Pointers
 Platform: Leetcode-26
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place such that each unique element appears only once. The relative order of the elements should be kept the same.
@@ -20,12 +19,6 @@ Space Complexity: O(1)
 2. Iterate over the array, and you check current value with the last valid value 
 if both are same (duplicates) -> you skip
 if both are different (valid) -> So you can insert at that position with the current value and move forward
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Two Pointer Approach

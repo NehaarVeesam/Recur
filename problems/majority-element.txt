@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Hash  Map, Sorting, Counting
 Platform: Leetcode-169
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array nums of size n, return the majority element.
@@ -29,22 +28,6 @@ Initialize the candidate when count = 0
 - Same elements support the candidate (+1).
 - Different elements cancel one vote (-1).
 - When votes reach zero, we pick a new candidate.
-
-Learning:
-1. Dictionary Initializing shortcut using get function
-d.get(i,0) + 1
-
-2. Boyer Moore Majority Vote algorithm
-Important: Boyer-Moore isn't a general solution for every frequency problem. Its strength is finding elements above a specific frequency threshold.
-
-Whenever you encounter an array problem, ask yourself:
-- Is there a frequency-based condition?
-- Is there a threshold such as greater than n/2 or n/3?
-- Can I eliminate elements in pairs?
-- Can I avoid storing a frequency dictionary?
-
-Mistakes:
-
 
 Code:
 # Boyer Moore Voting Algorithm Approach

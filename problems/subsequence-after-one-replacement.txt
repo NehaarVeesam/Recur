@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String, Two Pointers
 Platform: LeetCode-3983
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given two strings `s` and `t` consisting of lowercase English letters.
@@ -32,13 +31,6 @@ So now iterate over the given string
 - edge case -> i = 0 , keep prefix[i-1] = -1 as left boundary
                i = m-1, keep suffix[i+1] = n (length of target string)
 Imaginary boundaries
-
-Learning:
-Subsequence problem 
-Using prefix and suffix array
-
-Mistakes:
-
 
 Code:
 # Prefix

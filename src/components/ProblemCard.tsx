@@ -2,7 +2,7 @@ import React from 'react';
 import { Problem } from '../utils/parser';
 import { StarIcon } from 'lucide-react';
 import { cn } from '../utils/cn';
-import { getDifficultyTextClass, getStatusTextClass } from '../utils/themeColors';
+import { getDifficultyTextClass } from '../utils/themeColors';
 
 interface ProblemCardProps {
   problem: Problem;
@@ -51,15 +51,8 @@ export const ProblemCard: React.FC<ProblemCardProps> = ({ problem, onClick }) =>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono mt-auto pt-3 border-t border-white/5">
-        <div className="flex items-center gap-1.5">
-          <span>Solved: {problem.date || 'No date'}</span>
-        </div>
-        {problem.status && (
-          <span className={getStatusTextClass(problem.status)}>
-            {problem.status}
-          </span>
-        )}
+      <div className="text-[10px] text-slate-500 font-mono mt-auto pt-3 border-t border-white/5">
+        Solved: {problem.date || 'No date'}
       </div>
     </div>
   );

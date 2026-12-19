@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Binary Search
 Platform: Leetcode-35
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
@@ -22,23 +21,6 @@ Binary Search template
 Edge Cases or Terminate Cases
 - First Element greater than target
 - Last Element less than target
-
-Learning:
-- Binary Search returning value 
-
-With the left <= right binary search template:
-- left ends up at the first possible position on the right side of the search space.
-- right ends up at the last possible position on the left side of the search space.
-
-3. Your golden rule
-What you want              Return
-Exact match                mid
-First element >= target    left
-First element > target     left
-Last element < target      right
-
-Mistakes:
-- Returning value
 
 Code:
 # Binary Search

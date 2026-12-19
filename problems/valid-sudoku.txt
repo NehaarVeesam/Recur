@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Matrix
 Platform: LeetCode-36
 Favorite: false
-Status: Need Revision
 
 Statement:
 Determine if a 9 x 9 Sudoku board is valid. Only the filled cells need to be validated according to the following rules:
@@ -45,12 +44,6 @@ And check the element
 If element is not there, add to the set 
 
 Using set because , adding , checking takes O(1) time
-
-Learning:
-1. Instead of having 3 traversals , trying to forward in a single pass
-
-Mistakes:
-
 
 Code:
 # Single forward pass

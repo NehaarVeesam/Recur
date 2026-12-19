@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Math, Recursion, DP
 Platform: LeetCode-509
 Favorite: false
-Status: Need Revision
 
 Statement:
 The **Fibonacci numbers**, commonly denoted `F(n)` form a sequence, called the **Fibonacci sequence**, such that each number is the sum of the two preceding ones, starting from `0` and `1`. That is,
@@ -23,13 +22,6 @@ Space Complexity: O(1)
   - i == 0 return 0 
   - i == 1 return 1
 and then return func(i) + func(i-1)
-
-Learning:
-This is return based recursion 
-where the calculation is done on func(i) + func(i-1)
-
-Mistakes:
-
 
 Code:
 # Recursion

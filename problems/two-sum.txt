@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Hash Map
 Platform: Leetcode - 1
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
@@ -15,13 +14,6 @@ Approach: Brute Force
 Time Complexity: O(n^2)
 Space Complexity: O(1)
 Iterate over the outer loop of array and taken one element , iterate over the rest array to get the sum for target.
-
-Learning:
-
-
-Mistakes:
-1. For Optimization -> did a hashmap earlier as a initial set costed the duplicates case (6 - 3 = 3) 3 already exists as it was initialized before.
-2. To Resolve this instead of creating a predefined hashmap .. while iterating we check the diff , if not present then only we load into hashmap.
 
 Code:
 

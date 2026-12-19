@@ -21,8 +21,8 @@ interface DataContextType {
   setSearchQuery: (q: string) => void;
   selectedTag: string | null;
   setSelectedTag: (t: string | null) => void;
-  currentView: 'all' | 'favorites' | 'recent' | 'revision' | 'tags' | 'analytics';
-  setCurrentView: (v: 'all' | 'favorites' | 'recent' | 'revision' | 'tags' | 'analytics') => void;
+  currentView: 'all' | 'favorites' | 'recent' | 'tags' | 'analytics';
+  setCurrentView: (v: 'all' | 'favorites' | 'recent' | 'tags' | 'analytics') => void;
   selectedProblemInfo: Problem | null;
   navigateToProblem: (p: Problem | null) => void;
   sortBy: 'newest' | 'oldest' | 'a-z' | 'z-a' | 'difficulty';
@@ -61,7 +61,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [currentView, setCurrentView] = useState<'all' | 'favorites' | 'recent' | 'revision' | 'tags' | 'analytics'>('all');
+  const [currentView, setCurrentView] = useState<'all' | 'favorites' | 'recent' | 'tags' | 'analytics'>('all');
   const [selectedProblemInfo, setSelectedProblemInfo] = useState<Problem | null>(null);
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'a-z' | 'z-a' | 'difficulty'>('newest');
   const [filterDifficulty, setFilterDifficulty] = useState<string | null>(null);
@@ -156,11 +156,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         tags: [],
         statement: '',
         approaches: [],
-        learning: '',
-        mistakes: '',
         code: '',
         favorite: false,
-        status: 'Need Revision',
         ...existing,
         ...problemData,
         filename: problemData.filename,
@@ -242,17 +239,12 @@ Difficulty: Easy
 Tags: 
 Platform: 
 Favorite: false
-Status: Need Revision
 
 Statement:
 
 Approach: Approach 1
 Time Complexity: 
 Space Complexity: 
-
-Learning:
-
-Mistakes:
 
 Code:
 `;

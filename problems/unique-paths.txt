@@ -4,8 +4,6 @@ Difficulty: Medium
 Tags: Math, DP
 Platform: LeetCode-62
 Favorite: false
-Status: Need Revision
-Last Revised: 2026-12-19
 
 Statement:
 There is a robot on an `m x n` grid. The robot is initially located at the **top-left corner** (i.e., `grid[0][0]`). The robot tries to move to the **bottom-right corner** (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.
@@ -53,12 +51,6 @@ Space Complexity: O(mxn)
 **Complexities:**
 -   **TC:** O(m × n) — compute every state once.
 -   **SC:** O(m × n) — DP array; recursion stack is eliminated.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

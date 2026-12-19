@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Math, Sorting, Simulation, Number Theory
 Platform: Leetcode-3867
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array nums of length n.
@@ -28,22 +27,6 @@ Approach: Simulaton
 Time Complexity: O(nlogn)
 Space Complexity: O(n)
 Simply follow the steps that were required to do
-
-Learning:
-GCD of finding out two numbers 
-(20,16) -> (16,4) -> (4,0) 
-gcd(large, small)
-
-while small:
-          large, small = small, large%small
-return large
-
-basically the mental model is 
-a,b = b , a%b
-Here the remainder becomes 0 at some point so keep a while loop for it and return a because in it the answer is stored
-
-Mistakes:
-1. GCD of two numbers , logic , while loop
 
 Code:
 # Simulation

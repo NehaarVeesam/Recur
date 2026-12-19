@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, DP
 Platform: LeetCode-63
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an `m x n` integer array `grid`. There is a robot initially located at the **top-left corner** (i.e., `grid[0][0]`). The robot tries to move to the **bottom-right corner** (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.
@@ -57,12 +56,6 @@ Space Complexity: O(m × n)
 **Complexities:**
 -   **TC:** O(m × n) — every cell is processed once.
 -   **SC:** O(m × n) — 2D DP array without recursion stack.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

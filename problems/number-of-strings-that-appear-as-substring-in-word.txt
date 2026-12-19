@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: String
 Platform: Leetcode - 1967 
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of strings patterns and a string word, return the number of strings in patterns that exist as a substring in word.
@@ -15,12 +14,6 @@ Approach: Brute Force
 Time Complexity: O(n)
 Space Complexity: O(1)
 Iteratively check whether the strings in pattern present in word or not 
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Brute Force Approach

@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Backtrackin
 Platform: LeetCode-46
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array `nums` of distinct integers, return all the possible . You can return the answer in **any order**.
@@ -34,12 +33,6 @@ so carry a [-1]*n saying whether this was visited or not
     - undo append
 
 - eventually we will have the answer
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Backtracking

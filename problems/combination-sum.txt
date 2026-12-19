@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Backtracking
 Platform: LeetCode-39
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of **distinct** integers `candidates` and a target integer `target`, return *a list of all **unique combinations** of* `candidates` *where the chosen numbers sum to* `target`*.* You may return the combinations in **any order**.
@@ -27,15 +26,6 @@ Approach: BackTracking
   - we iterate from from j = i to n 
     - we append the element, update sum and call func(j+1, l, sum)
     - and we pop the element , to make it fresh for next call 
-
-Learning:
-- Loop recursion
-
--   `l.copy()`: Important because otherwise all stored answers would reference the same mutable list.
--   `l.pop()`: Reverts the choice after exploring a branch.
-
-Mistakes:
-
 
 Code:
 # BackTracking

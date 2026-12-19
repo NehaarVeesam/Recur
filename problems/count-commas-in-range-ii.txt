@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Math
 Platform: Leetcode-3871
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer n.
@@ -53,16 +52,6 @@ and then if still the number is above it
 we try to calculate those particular number, they have extra comma in it 
 
 The algorithm counts the number of numbers having a 1st comma, then the number having a 2nd comma, then a 3rd comma, etc., and adds them together.
-
-Learning:
-1. Power in python 
-10**3 -> 1000
-2. // - The // operator divides the left operand by the right operand and rounds down to the nearest whole integer
-3. % - remainder of that division.
-
-Mistakes:
-1. To extract number of commas, used wrong operator 
-2. Confused between the number in patterns
 
 Code:
 # Maths Approach 1

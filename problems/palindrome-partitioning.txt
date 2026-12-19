@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String, Backtracking
 Platform: LeetCode-131
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a string `s`, partition `s` such that every of the partition is a . Return *all possible palindrome partitioning of* `s`.
@@ -27,12 +26,6 @@ States
       - call next function
       - undo append to list 
 return ans
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Backtracking

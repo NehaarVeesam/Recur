@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Two Pointers, Strings
 Platform: Leetcode-28
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two strings needle and haystack, return the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack.
@@ -25,15 +24,6 @@ Approach: Python Built In function
 Time Complexity: O(nxm)
 Space Complexity: O(1)
 Using inbuilt python find function
-
-Learning:
-- Python function - Find() function
-  string.find(target) 
-    - Returns the first index
-    - If not -1
-
-Mistakes:
-- Edge Cases
 
 Code:
 # Brute Force

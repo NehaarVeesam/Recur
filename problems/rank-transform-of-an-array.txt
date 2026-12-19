@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Hash Map, Sorting
 Platform: Leetcode-1331
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an array of integers arr, replace each element with its rank.
@@ -21,12 +20,6 @@ Space Complexity: O(n)
 1. To find out the unique keys -> convert into set 
 2. Then assign rank to each element
 3. Return the array with each rank
-
-Learning:
-1. Converting a array into set doesnt sort the numbers
-
-Mistakes:
-
 
 Code:
 # Coordinate Compression (Sorting + Hashmap)

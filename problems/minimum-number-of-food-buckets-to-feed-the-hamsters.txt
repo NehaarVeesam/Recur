@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String, Greedy
 Platform: LeetCode-2086
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **0-indexed** string `hamsters` where `hamsters[i]` is either:
@@ -54,13 +53,6 @@ So we skip 2 positions when we consider right
 and if . . H 
 We anyways check both right and left
 If there are no ways then return -1
-
-Learning:
-Convert a string to list
-- l = list(string) converts each character into a list
-
-Mistakes:
-- Not handling conditions properly
 
 Code:
 # Greedy + O(1)

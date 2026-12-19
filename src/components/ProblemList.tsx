@@ -16,8 +16,6 @@ export const ProblemList: React.FC = () => {
     // 1. View Filter
     if (currentView === 'favorites') {
       result = result.filter(p => p.favorite);
-    } else if (currentView === 'revision') {
-      result = result.filter(p => p.status === 'Need Revision');
     } else if (currentView === 'recent') {
       // Just showing newest first, or we could limit array length
       // Let's rely on sorting for 'recent' logic but limit to last 20
@@ -44,9 +42,11 @@ export const ProblemList: React.FC = () => {
         p.statement?.toLowerCase().includes(q) ||
         p.code?.toLowerCase().includes(q) ||
         p.tags.some(t => t.toLowerCase().includes(q)) ||
-        p.learning?.toLowerCase().includes(q) ||
-        p.mistakes?.toLowerCase().includes(q) ||
-        p.approaches?.some(a => a.title.toLowerCase().includes(q) || a.content.toLowerCase().includes(q))
+        p.approaches.some(a =>
+          a.title.toLowerCase().includes(q) ||
+          a.content.toLowerCase().includes(q) ||
+          a.code?.toLowerCase().includes(q)
+        )
       );
     }
 

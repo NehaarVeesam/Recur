@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Math, Two Pointers
 Platform: Leetcode-189
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums, rotate the array to the right by k steps, where k is non-negative.
@@ -25,40 +24,6 @@ Space Complexity: O(1)
 5. Reverse rest n-k elements to maintain the original order
 
 Reverse everything → Fix the first part → Fix the second part.
-
-Learning:
-1. Whenever you see
-     O(1) space
-     In-place
-     Arrays
-
-your brain should start asking:
-"What operations can I perform without allocating memory?"
-
-Possible operations are only:
-    swap
-    reverse
-    cyclic replacement
-    two pointers
-
-2. List slicing creates a brand-new reversed list -> Never it does in place
-3. Reverse does in place
-
-4. if we want to reverse using slicing in place -> nums[:r] = nums[:r][::-1]
-5. .reverse() doesn't work on slice because slicing does create a new copy
-6. nums[:k] = reversed(nums[:k])
-
-| Feature             | Slicing (`[::-1]`)     | `.reverse()`    | `reversed()`             |
-| ------------------- | ---------------------- | --------------- | ------------------------ |
-| **Returns**         | A new list             | `None`          | An iterator              |
-| **Original List**   | Unchanged              | Modified        | Unchanged                |
-| **Memory Usage**    | High (creates a copy)  | Low (in-place)  | Extremely low (iterator) |
-| **Example**         | `new_list = lst[::-1]` | `lst.reverse()` | `rev = reversed(lst)`    |
-| **Result Type**     | `list`                 | `None`          | `list_reverseiterator`   |
-| **Convert to List** | Not needed             | Not need        |                          |
-
-Mistakes:
-
 
 Code:
 # Reversing

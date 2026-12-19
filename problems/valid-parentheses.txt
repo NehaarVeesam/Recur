@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: String, Stack
 Platform: LeetCode-20
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
@@ -22,13 +21,6 @@ Space Complexity: O(n)
 2. Check everytime with opening brack present at top of stack and closing bracket while iteration
 3. If matching pop out else add them
 4. If stack is empty - valid else not valid 
-
-Learning:
-1. Stack 
-- pop() removes the last element
-
-Mistakes:
-
 
 Code:
 # Stack

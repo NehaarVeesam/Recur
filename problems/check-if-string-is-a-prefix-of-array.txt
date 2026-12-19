@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, String, Two Pointers
 Platform: LeetCode-1961
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a string `s` and an array of strings `words`, determine whether `s` is a **prefix string** of `words`.
@@ -25,12 +24,6 @@ Space Complexity: O(L)
 **Complexities:**
 -   **TC:** O(N × L) — repeated string concatenation and comparison, where N is the number of words and L is their total character count.
 -   **SC:** O(L) — accumulated string storage.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

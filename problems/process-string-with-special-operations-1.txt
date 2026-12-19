@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: String
 Platform: Leetcode - 3612
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a string s consisting of lowercase English letters and the special characters: *, #, and %.
@@ -24,19 +23,6 @@ Traverse the input string from left to right while maintaining the current resul
 
 time complexity -> length of string
 space complexity -> length of string
-
-Learning:
-1. Ascii value function -> ord(s[i]), 
-a -> 97 to z -> 123
-A -> 65 to Z -> 90 
-0 -> 48 to 9 -> 57
-
-2. Smartly use the if else condition , no need to go sequentially...
-for example checking the available straight forward cases must be checked initially .. 
-instead of checking the characters from a to z push it to else case.
-
-Mistakes:
-
 
 Code:
 # Simulation

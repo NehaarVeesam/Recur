@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Two Pointers, Sorting
 Platform: Leetcode-15
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
@@ -23,16 +22,6 @@ Space Complexity: O(1)
   - if sum < 0 move left +=1 and sum > 0 move right -=1
   - if sum == 0 append to answer 
     - to avoid duplicates move j until a new number appears and same for k
-
-Learning:
-1. list → mutable → cannot be a set element.
-2. tuple → immutable → can be a set element
-3. When anything is sorted, try to think in terms of Two Pointers
-
-Mistakes:
-1. Didnt handle duplicates for j & k
-2. Brute force approach initially 
-3. Even for optimization considered 3 loops
 
 Code:
 # Sorting + Two Pointer Approach

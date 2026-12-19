@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array
 Platform: LeetCode-3738
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array `nums`.
@@ -47,22 +46,6 @@ This gives `left + right + 1`
 4. Update left for the next iteration
 -   If the current element maintains the non-decreasing order, extend `left`.
 -   Otherwise, reset `left` to `1`.
-
-Learning:
-## Key Takeaways (Revision Notes)
-
-1.  Suffix preprocessing: Calculate the longest non-decreasing subarray starting at every index using right-to-left traversal.
-    
-2.  Prefix tracking: Maintain the longest non-decreasing subarray ending at the previous index using a single variable `left`.
-    
-3.  Try every index: Assume each index is the one element we can modify.
-    
-4.  Merge condition: `nums[i-1] <= nums[i+1]` determines whether the left and right subarrays can be connected.
-    
-5.  Answer: Maximize the resulting length across all possible modified indices.
-
-Mistakes:
-
 
 Code:
 # Prefix variable + Suffix array

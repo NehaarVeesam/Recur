@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: String
 Platform: LeetCode-1844
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given a **0-indexed** string `s` that has lowercase English letters in its **even** indices and digits in its **odd** indices.
@@ -24,16 +23,6 @@ Time Complexity: O(n)
 Space Complexity: O(1)
 As at even positions char is present and at odd position number is present 
 Use both of them to shift and appeand to answer
-
-Learning:
-Getting ascii number 
-- ord('a')
-
-Converting ascii number to string
-- chr(67)
-
-Mistakes:
-
 
 Code:
 class Solution:

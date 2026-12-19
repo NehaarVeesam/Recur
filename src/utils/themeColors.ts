@@ -1,5 +1,3 @@
-import { cn } from './cn';
-
 /** Reserved exclusively for Easy / Medium / Hard difficulty. */
 export const DIFFICULTY_COLORS = {
   Easy: {
@@ -22,27 +20,7 @@ export const DIFFICULTY_COLORS = {
   },
 } as const;
 
-/** Revision status — uses violet / blue / cyan so difficulty colors stay distinct. */
-export const STATUS_COLORS = {
-  'Need Revision': {
-    text: 'text-violet-400',
-    button: 'border-violet-500/30 bg-violet-500/10 text-violet-400 hover:bg-violet-500/20',
-    bar: 'bg-violet-500',
-  },
-  Revised: {
-    text: 'text-blue-400',
-    button: 'border-blue-500/30 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20',
-    bar: 'bg-blue-500',
-  },
-  Mastered: {
-    text: 'text-cyan-400',
-    button: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20',
-    bar: 'bg-cyan-500',
-  },
-} as const;
-
 export type Difficulty = keyof typeof DIFFICULTY_COLORS;
-export type RevisionStatus = keyof typeof STATUS_COLORS;
 
 export function getDifficultyTextClass(difficulty: string): string {
   return DIFFICULTY_COLORS[difficulty as Difficulty]?.text ?? 'text-slate-500';
@@ -50,17 +28,6 @@ export function getDifficultyTextClass(difficulty: string): string {
 
 export function getDifficultyBadgeClass(difficulty: string): string {
   return DIFFICULTY_COLORS[difficulty as Difficulty]?.badge ?? 'bg-white/5 text-slate-400 border-white/10';
-}
-
-export function getStatusTextClass(status: string): string {
-  return STATUS_COLORS[status as RevisionStatus]?.text ?? 'text-slate-400';
-}
-
-export function getStatusButtonClass(status: RevisionStatus): string {
-  return cn(
-    'px-4 py-2 text-sm rounded-lg border transition-colors',
-    STATUS_COLORS[status].button
-  );
 }
 
 /** Tag count badges — excludes emerald, amber, and rose (reserved for difficulty). */

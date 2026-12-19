@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Prefix Sum
 Platform: Leetcode - 1732
 Favorite: false
-Status: Need Revision
 
 Statement:
 There is a biker going on a road trip. The road trip consists of n + 1 points at various altitudes. The biker starts his trip on point 0 with altitude equal 0.
@@ -15,12 +14,6 @@ Approach: Prefix Sum
 Time Complexity: O(n)
 Space Complexity: O(1)
 Calculate the prefix sum and on iterations find out the maximum value
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 class Solution:

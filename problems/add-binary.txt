@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Math, Bit Manipulation, Simulation
 Platform: Leetcode-67
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given two binary strings a and b, return their sum as a binary string.
@@ -49,29 +48,6 @@ or
 
 write = a XOR b XOR carry
 carry = (a & b) | (a & carry) | (b & carry)
-
-Learning:
-XOR operator
-- 0 0 -> 0
-- 1 1 -> 0
-- 0 1 -> 1
-- 1 0 -> 1
-
-1. Start from behavior, not formulas
-2. Truth tables help you discover conditions
-3. Don't simulate the circuit unless the problem asks for circuit design.
-
-| Goal                            | Operation  |
-| ------------------------------- | ---------- |
-| Check odd/even                  | `x & 1`    |
-| Toggle bits                     | XOR        |
-| Keep common 1s                  | AND        |
-| Combine bits                    | OR         |
-| Remove duplicates / find unique | XOR        |
-| Shift positions                 | `<<`, `>>` |
-
-Mistakes:
-
 
 Code:
 

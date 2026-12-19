@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: BFS, DFS, Graphs, Matrix, Shortest Path
 Platform: Leetcode - 3286
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an m x n binary matrix grid and an integer health.
@@ -32,20 +31,6 @@ Space Complexity: O(mn)
 -> Best Health matrix is used for optimization where if already a cell has gone through it and failed .. no point in checking for low health values ... 
 as there are already base conditions above if it came to that line .. it failed already right.
 -> you only explore a cell again if you reach it with strictly more health than before.
-
-Learning:
-1.  Base cases order is vital in getting the accurate answer
-2. DFS on graphs requires thinking in terms of states, not just nodes.
-3. Backtracking isn't always appropriate. -> If the problem asks whether a state has already been explored optimally, revisiting it is wasteful.
-4. When transitions have costs (0 or 1 here), think of shortest-path algorithms like 0-1 BFS or Dijkstra instead of exhaustive DFS.
-
-Mistakes:
-1. Using the default dfs approach -> forgot to use visited matrix 
-2. In dfs function reordering of base cases got me wrong answer
-3. Due to unmarking after visiting that is the backtracking , it makes exploring the same cell through different ways [TLE]
-4.Incorrect memoization logic:
-I assumed reaching a cell with more health meant success (return True).
-In reality, it only means the weaker state can be pruned; it does not prove a path exists.
 
 Code:
 # DFS + Optimization

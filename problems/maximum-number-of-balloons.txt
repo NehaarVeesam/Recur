@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: String, Hash Map, Counting
 Platform: LeetCode - 1189
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given a string text, you want to use the characters of text to form as many instances of the word "balloon" as possible.
@@ -17,14 +16,6 @@ Space Complexity: O(1)
 2. Iterate over the given string and create a hash map for each character -> freq = {}
 3. As there are 2 'l' and 2 'o' , to generate exactly balloons we need to divide them by 2
 4. Minimum of values of dictionary will be the answer.
-
-Learning:
-1. To find out the frequency of word in a string - should take care of repeated characters 
-2. Proper Initialization of dictionary.
-
-Mistakes:
-1. Didn't divide the repeated characters with their frequency in target string which in turn effects total count 
-2. Didn't initialize dictionary with 0 as initial count - which inturn effect case where answer is 0
 
 Code:
 # Hash Map Frequency Counting

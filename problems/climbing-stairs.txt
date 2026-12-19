@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Math, DP
 Platform: LeetCode-70
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are climbing a staircase. It takes `n` steps to reach the top.
@@ -40,12 +39,6 @@ Space Complexity: O(1)
 5.  Calculate the current value using `prev1 + prev2`.
 6.  Update the variables to represent the next two positions.
 7.  Return `prev1`, which eventually stores `dp[0]`.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Memoization + Recursion

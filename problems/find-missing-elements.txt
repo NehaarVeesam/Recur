@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Hash Map
 Platform: Leetcode-3731
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an integer array nums consisting of unique integers.
@@ -27,12 +26,6 @@ Time Complexity: O(n+m)
 Space Complexity: O(n)
 1. Find minimum and maximum element and store all numbers in HashMap
 2. Iterate from min to max and append the numbers that aren't present in HashMap
-
-Learning:
-1. HashMap - search TC - O(1)
-
-Mistakes:
-
 
 Code:
 # HashMap

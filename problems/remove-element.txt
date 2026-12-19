@@ -4,7 +4,6 @@ Difficulty: Easy
 Tags: Array, Two Pointers
 Platform: Leetcode-27
 Favorite: false
-Status: Need Revision
 
 Statement:
 Given an integer array nums and an integer val, remove all occurrences of val in nums in-place. The order of the elements may be changed. Then return the number of elements in nums which are not equal to val.
@@ -18,12 +17,6 @@ Time Complexity: O(n)
 Space Complexity: O(1)
 1. Take a start value 
 2. And iterate through array , based on condition just start adding element to start and update it.
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Two Pointer Approach

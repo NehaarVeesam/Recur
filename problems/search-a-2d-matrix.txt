@@ -4,7 +4,6 @@ Difficulty: Medium
 Tags: Array, Binary Search, Matrix
 Platform: LeetCode-74
 Favorite: false
-Status: Need Revision
 
 Statement:
 You are given an `m x n` integer matrix `matrix` with the following two properties:
@@ -32,12 +31,6 @@ Binary search on this row items
 
 Edge cases
 - 1st element and last element for quick return 
-
-Learning:
-
-
-Mistakes:
-
 
 Code:
 # Binary Search x2
