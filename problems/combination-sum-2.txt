@@ -1,4 +1,4 @@
-Title: Combination Sum 2
+Title: Combination Sum II
 Date: 2026-12-14
 Difficulty: Medium
 Tags: Array, Backtracking

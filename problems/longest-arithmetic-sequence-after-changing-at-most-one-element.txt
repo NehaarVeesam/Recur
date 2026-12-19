@@ -1,0 +1,138 @@
+Title: Longest Arithmetic Sequence After Changing At Most One Element
+Date: 2026-12-17
+Difficulty: Medium
+Tags: Array
+Platform: Leetcode-3872
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are given an integer array `nums`.
+
+A is **arithmetic** if the difference between consecutive elements in the subarray is constant.
+
+You can replace **at most one** element in `nums` with any **integer**. Then, you select an arithmetic subarray from `nums`.
+
+Return an integer denoting the **maximum** length of the arithmetic subarray you can select.
+
+Approach: Prefix–Suffix Approach
+Time Complexity: O(n)
+Space Complexity: O(n)
+-   An arithmetic subarray maintains a constant difference between consecutive elements.
+    
+-   Since we can modify at most one element, consider every index as a potential modification point.
+    
+-   Instead of repeatedly finding arithmetic subarrays on either side of that index, precompute their lengths using prefix and suffix arrays.
+    
+-   `prefix[i]` represents the longest arithmetic subarray ending at index `i`.
+    
+-   `suffix[i]` represents the longest arithmetic subarray starting at index `i`.
+    
+-   While constructing these arrays, extend the previous length if the common difference matches; otherwise, reset the length to 2, since any two elements form an arithmetic subarray.
+
+### **2\. Evaluating Each Modification**
+
+**Intuition:**
+
+-   For every index `i`, retrieve the arithmetic subarray lengths immediately to its left and right.
+    
+-   Consider two possibilities:
+    
+
+**One-sided extension:**
+
+-   Modify the current element to match either the left or right arithmetic subarray's common difference.
+    
+-   The resulting length is either `left + 1` or `right + 1`.
+    
+
+**Two-sided merging:**
+
+-   To connect both neighbouring elements through the modified element, their difference must be divisible by 2.
+    
+-   Calculate the required merging difference `md` as half the difference between the immediate neighbours.
+    
+-   Compare `md` with the common differences of the left (`ld`) and right (`rd`) arithmetic subarrays.
+    
+
+| Condition | Resulting length | Reason |
+| --- | --- | --- |
+| Both differences match | `left + right + 1` | Extend and merge both subarrays |
+| Only left matches | `left + 2` | Extend the left subarray through the current and next element |
+| Only right matches | `right + 2` | Extend the right subarray through the current and previous element |
+| Neither matches | `3` | Only the immediate three elements can form an arithmetic subarray |
+
+\- Maintain the maximum length across all possible modification positions.
+
+**Complexities:**
+
+-   **TC:** O(n) — three independent linear traversals for prefix construction, suffix construction and modification evaluation.
+    
+-   **SC:** O(n) — two auxiliary arrays of size `n`.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def longestArithmetic(self, nums: List[int]) -> int:
+        ans = 0
+        n = len(nums)
+
+        prefix = [1]*n
+        suffix = [1]*n
+
+        pd = nums[1]-nums[0]
+        for i in range(1,n):
+            if ( nums[i] - nums[i-1] ) == pd:
+                prefix[i] = prefix[i-1] + 1
+            else:
+                prefix[i] = 2
+                pd = nums[i] - nums[i-1]
+        
+        sd = nums[-1] - nums[-2]
+        for i in range(n-2,-1,-1):
+            if ( nums[i+1] - nums[i] ) == sd:
+                suffix[i] = suffix[i+1] + 1
+            else:
+                suffix[i] = 2
+                sd = nums[i+1] - nums[i]
+        
+        for i in range(n):
+
+            left = prefix[i-1] if i > 0 else 0
+            right = suffix[i+1] if i < n-1 else 0
+
+            # One-sided extension
+            ans = max(ans, left + 1, right + 1)
+
+            # Validate whether merging is possible
+            if 0 < i < n-1 and (nums[i+1] - nums[i-1]) % 2 == 0:
+
+                ld = None
+                rd = None
+
+                if i >= 2:
+                    ld = nums[i-1] - nums[i-2]
+
+                if i < n-2:
+                    rd = nums[i+2] - nums[i+1]
+
+                md = (nums[i+1] - nums[i-1]) // 2
+
+                if ld == md and md == rd:
+                    ans = max(ans, left + right + 1)
+
+                elif ld == md:
+                    ans = max(ans, left + 2)
+
+                elif rd == md:
+                    ans = max(ans, right + 2)
+
+                else:
+                    ans = max(ans, 3)
+
+        return ans

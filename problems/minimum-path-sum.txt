@@ -1,0 +1,108 @@
+Title: Minimum Path Sum
+Date: 2026-12-19
+Difficulty: Medium
+Tags: Array, Matrix, DP
+Platform: LeetCode-64
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a `m x n` `grid` filled with non-negative numbers, find a path from top left to bottom right, which minimizes the sum of all numbers along its path.
+
+**Note:** You can only move either down or right at any point in time.
+
+Approach: Recursion
+Time Complexity: O(2^(m+n))
+Space Complexity: O(m+n)
+-   Think of `func(i, j)` as the minimum path sum required to reach the destination from the current cell.
+-   Since we can move either right or down, recursively find the minimum path sum through both choices.
+-   On reaching the destination, return its grid value, since it must also contribute to the path sum.
+-   Return infinity for out-of-bound movements so that invalid paths are never selected by the minimum operation.
+-   Since we need the **minimum path sum**, choose the minimum of both choices and add the current cell's value.
+-   Calling `func(0, 0)` gives the minimum path sum for the entire grid.
+
+**Complexities:**
+-   **TC:** O(2^(m+n)) — two recursive choices at each level (upper bound).
+-   **SC:** O(m+n) — maximum recursion stack depth.
+
+Approach: Memoization
+Time Complexity: O(m × n)
+Space Complexity: O(m × n) + O(m+n)
+-   Irrespective of how we reach a cell, the minimum path sum from that cell to the destination remains unchanged.
+-   Since the recursive state depends on two changing parameters, `i` and `j`, introduce a 2D DP array initialized with `-1`.
+-   Compute and store the minimum path sum for each state only once.
+-   Reuse previously computed results whenever the same state is encountered.
+
+**Complexities:**
+-   **TC:** O(m × n) — each unique state is computed once.
+-   **SC:** O(m × n) + O(m+n) — DP array + recursion stack.
+
+Approach: Tabulation
+Time Complexity: O(m × n) 
+Space Complexity: O(m × n)
+-   Translate `func(i, j)` into `dp[i][j]`, representing the minimum path sum from the current cell to the destination.
+-   Convert the recursive base case by initializing the destination's DP value with its corresponding grid value.
+-   Since the current state depends on its right and bottom cells, traverse both rows and columns in reverse order.
+-   Replace recursive calls with DP lookups and assign infinity to invalid neighbours.
+-   Choose the minimum of both neighbouring DP values and add the current grid value.
+-   Since the original recursive call was `func(0, 0)`, return `dp[0][0]`.
+   
+**Complexities:**
+-   **TC:** O(m × n) — every cell is computed once with constant-time operations.
+-   **SC:** O(m × n) — 2D DP array without a recursion stack.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def minPathSum(self, grid: list[list[int]]) -> int:
+        ans = float('inf')
+        m = len(grid)
+        n = len(grid[0])
+
+        # Memoization 
+        # dp = [[-1]*n for i in range(m)]
+        # def func(i,j):
+        #     if i == m-1 and j == n-1:
+        #         return grid[i][j]
+            
+        #     if i >=m or j >=n :
+        #         return float('inf')
+            
+        #     if dp[i][j] != -1:
+        #         return dp[i][j]
+
+        #     # Down 
+        #     down = func(i+1,j)
+        #     # right
+        #     right = func(i,j+1)
+
+        #     dp[i][j] = grid[i][j] + min(down, right)
+        #     return dp[i][j]
+        
+        # return func(0,0)
+
+        # Tabulation
+        dp = [[0]*n for i in range(m)]
+
+        dp[m-1][n-1] = grid[m-1][n-1]
+        for i in range(m-1,-1,-1):
+            for j in range(n-1,-1,-1):
+                if i == m-1 and j == n-1:
+                    continue
+                down = float('inf')
+                right = float('inf')
+
+                if i+1 < m:
+                    down = dp[i+1][j]
+                
+                if j+1 < n:
+                    right = dp[i][j+1]
+                
+                dp[i][j] = grid[i][j] + min(down,right)
+                
+        return dp[0][0]

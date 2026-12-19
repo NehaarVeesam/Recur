@@ -1,0 +1,68 @@
+Title: Palindrome Number
+Date: 2026-12-18
+Difficulty: Easy
+Tags: Math
+Platform: LeetCode-9
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given an integer `x`, return `true` if `x` is a , and `false` otherwise.
+
+Approach: String
+Time Complexity: O(log₁₀ n)
+Space Complexity: O(log₁₀ n)
+1.  If the number is negative, return `False` because negative numbers cannot be palindromes.
+2.  Convert the number into a string using `str(x)`.
+3.  Reverse the string using slicing `[::-1]`.
+4.  Compare the original string with the reversed string.
+5.  If both are equal, return `True`; otherwise, return `False`.
+
+Complexity:
+-   TC: O(log₁₀ n) – We process each digit once.
+-   SC: O(log₁₀ n) – String conversion and reversed string.
+
+Approach: Mathematical Approach (Without String Conversion)
+Time Complexity: O(log₁₀ n)
+Space Complexity: O(1)
+1.  If the number is negative, return `False`.
+2.  Store the original number because we need it for comparison.
+3.  Reverse the number mathematically by extracting the last digit using `% 10`.
+4.  Remove the last digit using `// 10`.
+5.  Continue until the original number becomes `0`.
+6.  Compare the reversed number with the original number.
+
+Complexity:
+-   TC: O(log₁₀ n) – We process every digit once.
+-   SC: O(1) – Only a few variables are used.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# String
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        if x < 0:
+            return False
+
+        return str(x) == str(x)[::-1]
+
+# Math Approach
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        if x < 0:
+            return False
+
+        original = x
+        rev = 0
+
+        while x > 0:
+            digit = x % 10
+            rev = rev * 10 + digit
+            x //= 10
+
+        return original == rev

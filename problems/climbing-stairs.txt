@@ -1,0 +1,96 @@
+Title: Climbing Stairs
+Date: 2026-12-17
+Difficulty: Easy
+Tags: Math, DP
+Platform: LeetCode-70
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are climbing a staircase. It takes `n` steps to reach the top.
+
+Each time you can either climb `1` or `2` steps. In how many distinct ways can you climb to the top?
+
+Approach: Memoization + Recursion
+Time Complexity: O(n)
+Space Complexity: O(n)
+1.  Start from index `0` and recursively try two choices: jump 1 step or jump 2 steps.
+2.  If we reach step `n`, we have found one valid way, so return `1`.
+3.  If we cross step `n`, return `0` because it's not a valid path.
+4.  Store the result for each index in the DP array to avoid repeated calculations.
+5.  Return the number of ways starting from index `0`
+
+Approach: Tabulation
+Time Complexity: O(n)
+Space Complexity: O(n)
+1.  Create a DP array of size `n+2`.
+2.  Initialize `dp[n] = 1` because reaching the destination means we found one valid way.
+3.  Initialize `dp[n+1] = 0` because going beyond the destination is invalid.
+4.  Start iterating backwards from `n-1` to `0`.
+5.  At every index, calculate the ways by adding the results of the next two positions.
+6.  Return `dp[0]` because we start climbing from index `0`..
+
+Approach: Space Optimization
+Time Complexity: O(n)
+Space Complexity: O(1)
+1.  Observe that to calculate `dp[i]`, we only need `dp[i+1]` and `dp[i+2]`.
+2.  So, instead of maintaining the entire DP array, maintain only two variables.
+3.  Initialize `prev1 = 1` (representing `dp[n]`) and `prev2 = 0` (representing `dp[n+1]`).
+4.  Iterate backwards from `n-1` to `0`.
+5.  Calculate the current value using `prev1 + prev2`.
+6.  Update the variables to represent the next two positions.
+7.  Return `prev1`, which eventually stores `dp[0]`.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+# Memoization + Recursion
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        dp = [-1] * (n + 1)
+
+        def func(i):
+            if i == n:
+                return 1
+
+            if i > n:
+                return 0
+
+            if dp[i] != -1:
+                return dp[i]
+
+            dp[i] = func(i + 1) + func(i + 2)
+
+            return dp[i]
+
+        return solve(0)
+
+# Tabulation
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        dp = [-1]*(n+2)
+
+        dp[n] = 1 # Base Case 1
+        dp[n+1] = 0 # Base Case 2
+        for i in range(n-1,-1,-1):            
+            dp[i] = dp[i+1] + dp[i+2]
+
+        return dp[0] # we started from 0 so at 0 answer is stored
+
+# Space Optimization
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        prev1 = 1  # dp[n]
+        prev2 = 0  # dp[n+1]
+
+        for i in range(n - 1, -1, -1):
+            curr = prev1 + prev2
+
+            prev2 = prev1
+            prev1 = curr
+
+        return prev1

@@ -1,0 +1,105 @@
+Title: Unique Paths
+Date: 2026-12-19
+Difficulty: Medium
+Tags: Math, DP
+Platform: LeetCode-62
+Favorite: false
+Status: Need Revision
+Last Revised: 2026-12-19
+
+Statement:
+There is a robot on an `m x n` grid. The robot is initially located at the **top-left corner** (i.e., `grid[0][0]`). The robot tries to move to the **bottom-right corner** (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.
+
+Given the two integers `m` and `n`, return *the number of possible unique paths that the robot can take to reach the bottom-right corner*.
+
+The test cases are generated so that the answer will be less than or equal to `2 * 109`.
+
+Approach: Recursion
+Time Complexity: O(2^(m+n))
+Space Complexity: O(m+n)
+-   Think of `func(i, j)` as the number of possible paths from the current cell to the destination.
+-   Since we can only move right or down, break the problem into two smaller subproblems: paths from the right cell and paths from the bottom cell.
+-   Reaching the destination means we have successfully found one path; crossing the boundary means no valid path exists.
+-   Since we need the **total number of paths**, add the results of both choices.
+-   Calling `func(0, 0)` gives the answer for the entire grid.
+
+**Complexities:**
+-   **TC:** O(2^(m+n)) — two choices at each recursive level (upper bound).
+-   **SC:** O(m+n) — maximum depth of the recursion stack.
+
+Approach: Memoization — Top-Down DP
+Time Complexity: O(m × n)
+Space Complexity: O(m × n) + O(m+n)
+-   Observe that irrespective of how we reach a cell, the number of paths from that cell to the destination remains the same.
+-   Since the recursive state depends on two changing parameters, `i` and `j`, introduce a 2D DP array.
+-   Store the result of each state after computing it for the first time.
+-   Reuse the stored result whenever the same state is encountered again, avoiding repeated recursion.
+
+**Complexities:**
+-   **TC:** O(m × n) — there are only m × n unique states.
+-   **SC:** O(m × n) + O(m+n) — DP array + recursion stack.
+
+Approach: Tabulation — Bottom-Up DP
+Time Complexity: O(mxn)
+Space Complexity: O(mxn)
+-   Translate the recursive state `func(i, j)` into `dp[i][j]`, keeping its meaning unchanged.
+-   Translate the recursive base case by initializing the destination cell to 1.
+-   Observe that the recursive state depends on the right and bottom cells. Therefore, those cells must be computed before the current cell.
+-   This dependency determines the reverse traversal of both rows and columns.
+-   Replace recursive calls with DP lookups, considering zero for neighbours outside the grid.
+-   Add both results and store them in the current cell.
+-   Since the original recursive call was `func(0, 0)`, the final answer is `dp[0][0]`.
+
+**Complexities:**
+-   **TC:** O(m × n) — compute every state once.
+-   **SC:** O(m × n) — DP array; recursion stack is eliminated.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def uniquePaths(self, m: int, n: int) -> int:
+        
+        # Recursion + Memoization
+        dp = [[0 for i in range(n)] for i in range(m)]
+
+        # def func(i,j):
+        #     if i == m-1 and j == n-1:
+        #         return 1
+            
+        #     if i >=m or j >=n:
+        #         return 0 
+
+        #     if dp[i][j] != -1:
+        #         return dp[i][j]
+
+        #     right = func(i,j+1)
+        #     down = func(i+1,j)
+
+        #     dp[i][j] = right + down
+        #     return dp[i][j]
+        
+        # return func(0,0)
+
+        # Tabulation
+        dp[m-1][n-1] = 1
+        for i in range(m-1,-1,-1):
+            for j in range(n-1,-1,-1):
+                if i == m-1 and j == n-1:
+                    continue
+                down = 0
+                right = 0
+
+                if i+1 < m:
+                    down = dp[i+1][j]
+
+                if j+1 < n:
+                    right = dp[i][j+1]
+
+                dp[i][j] = down + right
+        
+        return dp[0][0]

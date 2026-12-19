@@ -8,6 +8,18 @@ const converter = new TurndownService({
   emDelimiter: '*',
 }).use(gfm);
 
+// GFM requires each table row on one line, even when copied cells contain paragraphs.
+converter.addRule('singleLineTableCells', {
+  filter: ['th', 'td'],
+  replacement: (content: string, cell: HTMLElement) => {
+    const text = content.trim()
+      .replace(/\s*\n\s*/g, ' ')
+      .replace(/\\*\|/g, pipe => pipe.length % 2 === 0 ? pipe : '\\' + pipe);
+    const prefix = cell.previousElementSibling ? ' ' : '| ';
+    return prefix + text + ' |';
+  },
+});
+
 const FORMATTING = 'a[href], b, blockquote, br, code, del, em, h1, h2, h3, h4, h5, h6, hr, i, ol, pre, s, strong, table, ul';
 
 export function clipboardMarkdown(clipboard: DataTransfer): string {

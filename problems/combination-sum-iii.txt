@@ -1,0 +1,60 @@
+Title: Combination Sum III
+Date: 2026-12-15
+Difficulty: Medium
+Tags: Array, Backtracking
+Platform: Leetcode-216
+Favorite: false
+Status: Need Revision
+
+Statement:
+Find all valid combinations of `k` numbers that sum up to `n` such that the following conditions are true:
+
+-   Only numbers `1` through `9` are used.
+-   Each number is used **at most once**.
+
+Return *a list of all possible valid combinations*. The list must not contain the same combination twice, and the combinations may be returned in any order.
+
+Approach: Approach 1
+Time Complexity: O(2⁹ + k × C(9, k))
+Space Complexity: O(9)
+-   Think of `func(i, l, current_sum)` as generating combinations by extending the current list `l` using numbers from `i` to 9, while maintaining their sum.
+-   Unlike the standard Combinations problem, a valid combination must satisfy two conditions: exactly `k` elements and a total sum equal to `n`.
+-   Use a loop to explore every available number as the next possible choice.
+-   Pick the current number `j`, add it to the running sum and recursively explore the remaining choices from `j+1`.
+-   Using `j+1` ensures that each number is selected at most once and avoids duplicate combinations.
+    
+-   When the combination contains exactly `k` elements, check whether its sum equals the target and store a copy if valid.
+    
+-   After returning from recursion, remove the selected element to restore the previous state and explore the next choice.
+    
+-   Since `current_sum` is an immutable integer passed as an argument, it does not require explicit backtracking.
+
+**Complexities (current implementation):**
+
+-   **TC:** O(2⁹ + k × C(9, k)) — explores all possible subsets of numbers from 1 to 9 and copies valid combinations in the worst case.
+    
+-   **SC:** O(9) — recursion stack and temporary combination, excluding output space.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def combinationSum3(self, k: int, n: int) -> list[list[int]]:
+        ans = []
+        
+        def func(i,l,current_sum):
+            if len(l) == k:
+                if current_sum == n:
+                    ans.append(l.copy())
+            
+            for j in range(i,10):
+                l.append(j)
+                func(j+1, l, current_sum + j)
+                l.pop()
+        
+        func(1,[],0)
+        return ans

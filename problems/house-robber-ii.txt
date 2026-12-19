@@ -1,0 +1,162 @@
+Title: House Robber II
+Date: 2026-12-18
+Difficulty: Medium
+Tags: Array, DP
+Platform: LeetCode-213
+Favorite: false
+Status: Need Revision
+
+Statement:
+You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are **arranged in a circle.** That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and **it will automatically contact the police if two adjacent houses were broken into on the same night**.
+
+Given an integer array `nums` representing the amount of money of each house, return *the maximum amount of money you can rob tonight **without alerting the police***.
+
+Approach: Memoization
+Time Complexity: O(n)
+Space Complexity: O(n)
+1.  Since houses are circular, divide the problem into two cases.
+2.  First case: Rob the first house, so the remaining houses we can consider are from index `2` to `n-2`.
+3.  Add `nums[0]` to the maximum money obtained from this range.
+4.  Second case: Don't rob the first house, so consider houses from index `1` to `n-1`.
+5.  For both cases, use recursion with Pick and No Pick choices.
+6.  Store the calculated results in the DP array to avoid repeated calculations.
+7.  Return the maximum of both cases.
+
+Approach: Tabulation
+Time Complexity: O(n)
+Space Complexity: O(n)
+1.  Divide the circular problem into two cases.
+2.  Case 1: Pick the first house. Since the last house cannot be picked, consider the range `2` to `n-2`.
+3.  Create a DP array and iterate backwards over this range.
+4.  Calculate Pick and No Pick at every index and store the maximum.
+5.  Add `nums[0]` to the result of this case.
+6.  Case 2: Don't pick the first house. Consider the range `1` to `n-1`.
+7.  Again, use tabulation to calculate the maximum money.
+8.  Return the maximum of both cases.
+
+Approach: Space Optimization
+Time Complexity: O(n)
+Space Complexity: O(1)
+1.  We know that each DP state depends only on the next two states.
+2.  Therefore, we can replace the DP array with two variables: `next1` and `next2`.
+3.  Case 1: Pick the first house. Iterate backwards from `n-2` to `2`.
+4.  Calculate Pick and No Pick using the two variables.
+5.  After completing the loop, add `nums[0]` to the result.
+6.  Case 2: Don't pick the first house. Reset both variables to `0`.
+7.  Iterate backwards from `n-1` to `1` and calculate the maximum money.
+8.  Finally, return the maximum of both cases.
+
+Learning:
+## Common intuition
+The circular arrangement creates one restriction: we cannot rob both `nums[0]` and `nums[n-1]`.
+So, we break the problem into two independent cases:
+1.  Case 1 – Pick the first house: If we rob the first house, we cannot rob the last house. So consider houses from index `0` to `n-2`.
+2.  Case 2 – Don't Pick the first house: We can now consider houses from index `1` to `n-1`.
+
+Mistakes:
+
+
+Code:
+# Memoization
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        n = len(nums)
+
+        if n == 1:
+            return nums[0]
+
+        dp = [-1] * n
+
+        def func(i, end):
+            if i > end:
+                return 0
+
+            if dp[i] != -1:
+                return dp[i]
+
+            # Pick
+            pick = nums[i] + func(i + 2, end)
+
+            # No Pick
+            no_pick = func(i + 1, end)
+
+            dp[i] = max(pick, no_pick)
+
+            return dp[i]
+
+        # Case 1: Pick first house
+        first_pick = nums[0] + func(2, n - 2)
+
+        # Case 2: Don't pick first house
+        dp = [-1] * n
+        first_no_pick = func(1, n - 1)
+
+        return max(first_pick, first_no_pick)
+
+# Tabulation
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        n = len(nums)
+
+        if n == 1:
+            return nums[0]
+
+        # Case 1: Pick first house
+        dp = [0] * (n + 2)
+
+        for i in range(n - 2, 1, -1):
+            pick = nums[i] + dp[i + 2]
+            no_pick = dp[i + 1]
+
+            dp[i] = max(pick, no_pick)
+
+        first_pick = nums[0] + dp[2]
+
+        # Case 2: Don't pick first house
+        dp = [0] * (n + 2)
+
+        for i in range(n - 1, 0, -1):
+            pick = nums[i] + dp[i + 2]
+            no_pick = dp[i + 1]
+
+            dp[i] = max(pick, no_pick)
+
+        first_no_pick = dp[1]
+
+        return max(first_pick, first_no_pick)
+
+# Space Optimization
+class Solution:
+    def rob(self, nums: list[int]) -> int:
+        n = len(nums)
+
+        if n == 1:
+            return nums[0]
+
+        next1 = 0
+        next2 = 0
+
+        # Case 1: Pick first house
+        for i in range(n - 2, 1, -1):
+            pick = nums[i] + next2
+            no_pick = next1
+
+            next2 = next1
+            next1 = max(pick, no_pick)
+
+        first_pick = nums[0] + next1
+
+        # Case 2: Don't pick first house
+        next1 = 0
+        next2 = 0
+
+        for i in range(n - 1, 0, -1):
+            pick = nums[i] + next2
+            no_pick = next1
+
+            next2 = next1
+            next1 = max(pick, no_pick)
+
+        first_no_pick = next1
+
+        return max(first_pick, first_no_pick)

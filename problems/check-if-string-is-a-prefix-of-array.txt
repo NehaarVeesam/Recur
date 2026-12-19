@@ -1,0 +1,43 @@
+Title: Check If String Is a Prefix of Array
+Date: 2026-12-19
+Difficulty: Easy
+Tags: Array, String, Two Pointers
+Platform: LeetCode-1961
+Favorite: false
+Status: Need Revision
+
+Statement:
+Given a string `s` and an array of strings `words`, determine whether `s` is a **prefix string** of `words`.
+
+A string `s` is a **prefix string** of `words` if `s` can be made by concatenating the first `k` strings in `words` for some **positive** `k` no larger than `words.length`.
+
+Return `true` *if* `s` *is a **prefix string** of* `words`*, or* `false` *otherwise*.
+
+Approach: String Concatenation
+Time Complexity: O(N x L)
+Space Complexity: O(L)
+-   A prefix string must be formed by concatenating consecutive words starting from the first word, without skipping any.
+-   Maintain an initially empty string `temp` to build the prefix incrementally.
+-   At every iteration, append the current word and check whether the accumulated string matches `s`.
+-   If a match is found, return `True` immediately.
+-   If all words are exhausted without a match, return `False`.
+
+**Complexities:**
+-   **TC:** O(N × L) — repeated string concatenation and comparison, where N is the number of words and L is their total character count.
+-   **SC:** O(L) — accumulated string storage.
+
+Learning:
+
+
+Mistakes:
+
+
+Code:
+class Solution:
+    def isPrefixString(self, s: str, words: list[str]) -> bool:
+        temp = ""
+        for i in range(len(words)):
+            temp += words[i]
+            if temp == s:
+                return True
+        return False
